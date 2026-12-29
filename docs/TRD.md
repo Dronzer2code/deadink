@@ -56,7 +56,7 @@ Constraints:
 - MUST NOT add a server, a database service, analytics, or any AI, SaaS or Web3 dependency.
 - MUST use the browser's Web Crypto for AES-CTR, HMAC, SHA-256, HKDF, Ed25519 and X25519. Built-in support starts at: Ed25519 Chrome 137, Firefox 129, Safari 17; X25519 Chrome 133, Firefox 130, Safari 17 ([sign](https://caniuse.com/mdn-api_subtlecrypto_sign_ed25519), [importKey Ed25519](https://caniuse.com/mdn-api_subtlecrypto_importkey_ed25519), [importKey X25519](https://caniuse.com/mdn-api_subtlecrypto_importkey_x25519)). Detect the feature at start and load `@noble/curves` only if missing.
 - MUST be served over HTTPS (or `localhost`). Web Crypto and the camera are unavailable on a plain `http://` LAN address, so a phone cannot use the laptop's IP address.
-- MUST self-host `zxing_reader.wasm` and set `prepareZXingModule({ overrides: { locateFile } })`. The library otherwise fetches it from a CDN, which breaks offline use.
+- MUST self-host `zxing_reader.wasm` (imported from the package with `?url`, so it always matches the installed version) and set `prepareZXingModule({ overrides: { locateFile } })`. The library otherwise fetches it from a CDN, which breaks offline use.
 - MUST NOT use jsQR. MEASURED: it reads a clean version 16 code but read 0 of 125 degraded version 13 codes, where zxing-wasm read 121 of 125.
 - MUST load the QR decoder and the worker during the first visit, so the demo keeps working if the network drops.
 - `.gitignore` MUST contain `docs/design-reference/` and the root `*.webp` before the first commit. They show another designer's work and MUST NOT be published.
@@ -93,16 +93,17 @@ src/
     lock.ts          key ratchet, lock, unlock
     blend.ts         coefficients, blocks, fingerprint
     receipt.ts       build, sign, parse, verify
+    office.ts        open a book, issue a receipt, auditor kit
+    bytes.ts         Base32, Base64, comparison
     audit.ts         syndrome, locate, solve, verdict
     keys.ts          Ed25519, X25519, feature detection, fallback
     index.ts         public API
-  worker/audit.worker.ts
-  store/             office.ts, pocket.ts, auditor.ts, seed.ts
+  worker/            audit.worker.ts, client.ts (one worker for the whole visit)
+  store/             demo.ts (three separate stores and every action), seed.ts, storage.ts
   qr/                encode.ts, decode.ts, camera.ts
   components/        shared UI, HeroSky.tsx, ui/cloud-shader.tsx
   routes/            Landing, Counter, Receipt, Books, Audit
   lib/utils.ts       cn()
-public/zxing_reader.wasm
 public/fonts/        Selawik and Noto Sans (₹ only), each with its OFL licence file
 public/images/       pictures A to R from docs/DESIGN.md
 scripts/recovery-sweep.ts   optional: runs the shipped engine, writes the chart data for the landing page
@@ -217,7 +218,7 @@ Step 6 is the Metzner-Kapturowski technique, published in 1990 for "replicated f
 | `TWO_VERSIONS` | Older receipts agree on one history, newer ones on another | entry, both values, receipt numbers either side |
 | `CONTRADICTION` | Receipts cannot all be true. Refused, nothing restored | numbers of all loaded receipts; the engine cannot say which one is false |
 
-`TWO_VERSIONS` is found by trying each cut in receipt order when step 6 or 7 returns `CONTRADICTION`: exactly one cut must exist where both sides decode alone and disagree. It is not in the source brief and is outside the MVP; without it the same case returns `CONTRADICTION`, which is safe.
+`TWO_VERSIONS` is found by trying each cut in receipt order when step 6 or 7 returns `CONTRADICTION`: exactly one cut must exist where both sides decode alone and disagree. It is not in the source brief. It is tried for up to 30 loaded receipts; above that the case returns `CONTRADICTION`, which is safe.
 
 The engine MUST NOT return a guessed value under any Verdict.
 
@@ -263,6 +264,12 @@ For N entries and i = 0 to 9, take receipt `round(N - i*(N-1)/10)`. MEASURED: fu
 | By 10 January | `HKDF-SHA256(X25519(office one-time key, auditor public key), salt = bookId, info = "DEADINK-v1-book")`. The office deletes the one-time private key and `k0` after the first ratchet step; the Auditor kit holds the office's one-time public key | "Only the outside auditor holds the key" |
 
 Nothing else changes between the stages, so receipts issued under either stage use the same format. MEASURED in Node: the full derivation runs on Web Crypto alone.
+
+**Built:** the second stage. `openBook()` in `src/engine/office.ts` creates the auditor's key pair, derives `k0`, and returns only the first ratchet step to the office.
+
+## OFFLINE
+
+The build writes `sw.js` with the full file list (`vite.config.ts`). After one visit the app opens and audits with no network. Pages come from the network first, files from the cache.
 
 ## PERFORMANCE
 

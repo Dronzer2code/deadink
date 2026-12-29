@@ -107,7 +107,7 @@ MUST say "we have not found". MUST NOT say "first" or "nobody".
 | "Any customer … can scan their own receipt. The screen shows the original amount" | The customer's receipt is scanned on the auditor's Audit screen | The brief also says only the auditor holds the key. Both can be true only this way |
 | Receipt holds six small blocks | Six Blocks plus a 16-byte Fingerprint | Testing showed that hundreds of coordinated edits can cancel out in a receipt the office knows will be audited. The Fingerprint stops it at no cost in QR size |
 | "Refused as contradictory in 300 of 300" | A garbled false receipt was never accepted in 300 runs, but about 100 of those ended in "add another receipt". A carefully built one was accepted in 40 of 300 runs, when no other receipt covered the entry | Findings show how many receipts cover them |
-| Full wipe at 30%: "worst run 94%" | Average confirmed at 99%. Worst run was 87.5% across about 3,200 runs | More runs find worse cases. Public text uses the lower number |
+| Full wipe at 30%: "worst run 94%" | Average confirmed at 99%. Worst run was 86% across 3,000 runs of the shipped engine | More runs find worse cases. Public text uses the lower number |
 | "Ten receipts bring the register back" | Confirmed for ten chosen receipts and up to 60 entries. After a rebuild the office cannot take new deposits until the demo is reset | The attack destroys the office's keys too |
 
 ## UNRESOLVED

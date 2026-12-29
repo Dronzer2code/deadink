@@ -2,7 +2,17 @@
 
 ## PURPOSE
 
-Tells a build agent what to do, in what order, and when each step is finished. This is the entry point for building. Nothing has been built yet; `docs/engine-reference/` is a planning prototype only.
+Tells a build agent what to do, in what order, and when each step is finished.
+
+## CURRENT STATE, 29 December 2026
+
+| Step | State |
+|---|---|
+| 0 | Open: 0.1, 0.2, 0.3 and 0.5 need the user. 0.4 is replaced by the finished `/receipt` page |
+| 1 to 4 | Built and tested |
+| 5 | Not deployed. Needs a host and the user's approval |
+| 6 | README written. Video and slides open |
+| 7 | Built: auditor's lock, printing, `TWO_VERSIONS`, offline install. Open: trial with 20 people |
 
 ## READ BEFORE STARTING
 
@@ -34,9 +44,9 @@ Agent work is not what limits these dates. The code and texts come to roughly 90
 
 1. `git init`. Add the `.gitignore` entries required by `docs/TRD.md` before the first commit. Create the Vite React TypeScript project in the repository root, keeping `docs/`, `AGENT.md` and `FINAL_VERDICT_CYBER.md`. Pin the versions in `docs/TRD.md`.
 2. Write `src/engine/` with fixed test vectors first, then the code.
-3. Write tests E1 to E20 as separate files.
+3. Write tests E1 to E21 as separate files.
 
-Done when: the engine matches `docs/engine-reference/test-vectors.json` and tests E1 to E20 meet their pass conditions.
+Done when: the engine matches `docs/engine-reference/test-vectors.json` and tests E1 to E21 meet their pass conditions.
 
 ## STEP 2: COUNTER AND RECEIPT
 

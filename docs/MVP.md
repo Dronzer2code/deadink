@@ -52,11 +52,11 @@ Cut from the top. Never cut below the line.
 
 ---
 
-Never cut: engine tests E1 to E7, E11, E12 and E14 to E20; the edit, delete and ATTACK flow; the word "simulated"; a tested recording of the demo.
+Never cut: engine tests E1 to E7, E11, E12 and E14 to E21; the edit, delete and ATTACK flow; the word "simulated"; a tested recording of the demo.
 
 ## DEFINITION OF DONE
 
-- [ ] Engine tests E1 to E20 pass (`docs/TEST_PLAN.md`).
+- [ ] Engine tests E1 to E21 pass (`docs/TEST_PLAN.md`).
 - [ ] The five steps in `docs/DEMO.md` work on the deployed site in 75 seconds.
 - [ ] S1 and S2 scan tests pass on two phones.
 - [ ] Every landing section passes the visual checklist in `docs/DESIGN.md`.

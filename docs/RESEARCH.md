@@ -363,7 +363,7 @@ Answer: detection can work on encrypted records without the key; only reading th
 | "nobody spreading a register across receipts the public already holds" | Too broad given C2 | C4 sentence |
 | "somewhere no hacker and no crooked manager can reach" | Absolute. The office issues the receipts (E3) and early or uncollected receipts are weak | "somewhere neither a hacker nor a crooked manager can quietly change: receipts people already hold" |
 | "On its own it reveals nothing about anyone" | Rests on encryption, not blending. The first few receipts blend so few records that the encrypted records can be separated (INFERENCE) | "Records are encrypted before they are blended, so a receipt does not show anyone else's details." |
-| "With about 30% ... a fully wiped ledger can be rebuilt" (project summary) | The file's own result is about 99% rebuilt, worst run 94%, simulated | "In simulation, 30% of receipts rebuilt about 99% of a wiped ledger on average, 87.5% in the worst run." |
+| "With about 30% ... a fully wiped ledger can be rebuilt" (project summary) | The file's own result is about 99% rebuilt, worst run 94%, simulated | "In simulation, 30% of receipts rebuilt about 99% of a wiped ledger on average, 86% in the worst run." |
 | "In both cases ordinary people depend on one database they can't see" | The Nagpur report does not mention a database | "In both cases people depended on records they could not see." |
 | "By 2 January" build target | 2 January is a registration cutoff at 00:00 IST, not the published submission date | B1 working rule |
 
@@ -379,7 +379,7 @@ Answer: detection can work on encrypted records without the key; only reading th
 - "Auditors there can already ask members for passbooks and receipts." (D2)
 - "India has more than 8.5 lakh registered co-operatives." (context only, not market size)
 - "Primary co-operative societies are not covered by DICGC deposit insurance."
-- Source-file test results, always with the word "simulated". Exception: the source file's "worst run 94%". About 3,200 later runs gave a worst case of 87.5%, so use that beside the 99% average (`docs/SECURITY.md`).
+- Source-file test results, always with the word "simulated". Exception: the source file's "worst run 94%". 3,000 runs of the shipped engine gave a worst case of 86%, so use that beside the 99% average (`docs/SECURITY.md`).
 - "The main duties under India's data protection rules start in May 2027."
 
 ### MUST NOT be used

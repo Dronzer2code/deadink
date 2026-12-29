@@ -15,7 +15,7 @@ Books of 400 made-up entries unless stated. Randomised tests MUST print their se
 | E3 | 5 deleted, 1 receipt | 150 | All restored | 150 | 150 of 150 |
 | E4 | 20 deleted, 4 receipts | 150 | All restored | 150 | 150 of 150 |
 | E5 | Garbled false receipt with valid signature, among 3 | 300 | None accepted, nothing restored | 300 (about 200 `CONTRADICTION`, 100 `NEED_MORE_RECEIPTS`) | 300 of 300 "refused as contradictory" |
-| E6 | Full wipe, 30% of receipts | 300 | Mean ≥ 98.5% and zero wrong entries. Record the worst; do not gate on it | mean 99%, worst 87.5% in about 3,200 runs | about 99%, worst 94% |
+| E6 | Full wipe, 30% of receipts | 300 | Mean ≥ 98.5% and zero wrong entries. Record the worst; do not gate on it | mean 99%, worst 87.5% in about 3,200 runs. Shipped engine: 99.0%, 86.0% in 3,000 | about 99%, worst 94% |
 | E7 | Full wipe, 20% of receipts | 300 | Zero wrong entries. Record mean and worst | 96.4%, 64.0% | worst 43% |
 | E8 | 2 and 3 edited, 1 receipt | 300 each | All restored | 300, 300 | not tested |
 | E9 | 5 and 8 edited, 1 receipt | 300 each | `NEED_MORE_RECEIPTS`, never a wrong answer | 300, 300 | not tested |
@@ -26,10 +26,11 @@ Books of 400 made-up entries unless stated. Randomised tests MUST print their se
 | E14 | Changed entry's own receipt loaded, alone and with later ones | 100 each | `CHANGED`, never `BALANCED` | 100 each | not tested |
 | E15 | Demo wipe, adding the ten receipts one at a time | 100 | `REBUILT` at every step, partial then 36 of 36, no wrong entry | pass | not tested |
 | E16 | 8 deleted, 1 receipt | 100 | `NEED_MORE_RECEIPTS` | pass | not tested |
-| E17 | Victim's receipt plus 2 later receipts that carry an altered entry | 100 | `CONTRADICTION`, altered value never shown as the original | pass | not tested |
+| E17 | Victim's receipt plus 2 later receipts that carry an altered entry | 100 | `TWO_VERSIONS` with the signed original on the older side. Altered value never shown as the original | pass | not tested |
 | E18 | The forged receipt cases listed in `docs/TRD.md` | 50 each | `CONTRADICTION` | 150 of 150 each | not tested |
 | E19 | 12 to 129 edited, 10 receipts, 400 entries | 40 | `NEED_MORE_RECEIPTS`, never `CONTRADICTION` | found while building | not tested |
 | E20 | 10 to 29 edited of 36, ten chosen receipts | 40 | All restored | found while building | not tested |
+| E21 | Honest receipts, 2 edited and 1 deleted | 100 | `CHANGED`, never `TWO_VERSIONS` | found while building | not tested |
 
 E6 runs as six files of 50, so each file accepts a mean of 98% or more; the 300 runs together must reach 98.5%.
 
@@ -37,7 +38,7 @@ Unit tests: GF(256) inverse and distributivity over all values; entry encode and
 
 Rule for every test: a wrong restored value is a release blocker, even once.
 
-Run E1 to E20 as separate files so Vitest runs them in parallel. The prototype ran the whole set in about a minute.
+Run E1 to E21 as separate files so Vitest runs them in parallel. The prototype ran the whole set in about a minute.
 
 ## SCAN TESTS
 

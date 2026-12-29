@@ -397,7 +397,7 @@ Colours: on `royal`, title white and paragraph `on-royal`. On `stone`, title `he
 | 2 | Mood Tracking. Log and visualize emotional patterns / with beautiful charts to surface / insights about your wellbeing. | Blended Blocks | Each block blends the locked / records before yours. It does not / show anyone else's details. | `/receipt` |
 | 3 | Wellness Plans. AI-generated personal plans adapting / in real time to your progress, goals, / and daily rhythms. | One Scan | Put the office's records into the / equations on one receipt. If they don't / balance, something was changed. | `/audit` |
 | 4 | Meditation. Guided sessions with breathing exercises, / body scans, and soundscapes curated by / certified therapists. | Which Entry | It shows which entry changed and what / it used to say. A fingerprint alone / cannot give the entry back. | `/audit` |
-| 5 | Sleep Improvement. Track sleep quality, build bedtime / rituals, and receive AI-powered / recommendations for deeper rest. | Full Rebuild | Everything wiped? With 30% of receipts, / simulated tests brought back about 99% / on average, 87.5% in the worst run. | `/books` |
+| 5 | Sleep Improvement. Track sleep quality, build bedtime / rituals, and receive AI-powered / recommendations for deeper rest. | Full Rebuild | Everything wiped? With 30% of receipts, / simulated tests brought back about 99% / on average, 86% in the worst run. Both figures come from `src/data/recovery.json`. | `/books` |
 | 6 | Daily Journaling. Structured prompts, free writing, / and sentiment analysis to build / reflective self-awareness. | Forgery Refused | A garbled false receipt, among / three, was never accepted in 300 / simulated tests. | `/audit` |
 
 ### 4.7 Audit band
@@ -451,7 +451,7 @@ Tile text: label `micro` `muted` at 5475; number `card` size at 5496.6; note `na
 - Plot: x 198 to 877, y 5136.7 to 5305.5. Seven vertical and five horizontal dashed 1 px gridlines, about `#ececf2`. Lines 2.7 px wide. Fill under the lines fades from `rgb(85 125 243 / 0.18)` to 0.
 - Axis labels 10.67 px `#565656`. In the reference the y labels sit about 23 px below their gridlines. Align them to the gridlines.
 - Original light line at the seven ticks: y 5162, 5174, 5153.5, 5167, 5157, 5147, 5152. Dark line: 5184, 5190.5, 5170.5, 5179, 5157, 5150, 5162. Shape reference only. MUST NOT copy these as data.
-- **Data.** Ticks: 0, 10, 20, 30, 40, 50, 60 (% of receipts). Three points: at 30%, about 99% rebuilt on average and 87.5% in the worst run (planning tests, `docs/SECURITY.md`); at 20%, one run rebuilt only 43% (source file).
+- **Data.** Ticks: 0, 10, 20, 30, 40, 50, 60 (% of receipts). Built: `scripts/recovery-sweep.ts` measured the shipped engine at every tick and wrote `src/data/recovery.json`. Both lines are drawn from it. The points below apply only if that file is missing.
 - Default: draw those three points as 8 px dots with labels and no line between them. Shade the area left of 30% in `#f5f5ff` and label it "Below 30%, don't promise recovery".
 - Tests E6 and E7 in `docs/TEST_PLAN.md` record mean and worst at 30% and 20%. When the shipped engine has run them, replace these points with those results.
 - If the engine also produces a full sweep file (section 11), draw both lines from it and keep the reference's look.
@@ -714,7 +714,7 @@ Result panel, top to bottom: status line (`small`, `muted`), heading (48/52.8 px
 - "Entry 31", "₹5,000" and "₹500" are the demo's expected values. Show whatever the engine returns.
 - "Restore the entry", "Restore all" and "Put the register back" MUST ask for confirmation before writing to the books.
 - "Print differences" and the 58 mm and 80 mm print layouts belong to the second stage (`docs/MVP.md`). Hide the button until it works.
-- `TWO_VERSIONS` (second stage) has no layout yet: UNRESOLVED. Until then the engine returns `CONTRADICTION`.
+- `TWO_VERSIONS`: heading "The office signed two histories.", sentence "Receipts up to {after} and receipts from {before} on disagree. Nothing was restored.", then a table of entry, older amount, newer amount. Same red edge as `CONTRADICTION`.
 - Longer headings wrap to two lines at 48 px. Do not shrink them.
 - Colour never carries the result alone. Each heading states it in words.
 - The result region uses `aria-live="polite"`. Contradiction and camera errors use `role="alert"`.

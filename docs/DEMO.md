@@ -55,7 +55,7 @@ Fallbacks, in order: load receipt images instead of scanning; use the Pocket; pl
 
 ## RESULTS TABLE FOR SLIDES
 
-Always headed "Simulated, using made-up records". Use the numbers measured by the shipped engine once tests run. Until then:
+Always headed "Simulated, using made-up records". Measured with the shipped engine:
 
 | What happened | Receipts | Result |
 |---|---|---|
@@ -63,7 +63,7 @@ Always headed "Simulated, using made-up records". Use the numbers measured by th
 | 5 entries deleted | 1 | 150 of 150 restored |
 | 20 entries deleted | 4 | 150 of 150 restored |
 | Books untouched | 1 | 0 false alarms in 600 |
-| Everything wiped | 30% of all | About 99% rebuilt on average, 87.5% in the worst run |
+| Everything wiped | 30% of all | 99% rebuilt on average, 86% in the worst of 3,000 runs |
 
 ## HARD QUESTIONS
 
@@ -75,7 +75,7 @@ Always headed "Simulated, using made-up records". Use the numbers measured by th
 | The equations are linear. Can the office cheat them? | "We tried. With 600 entries and one receipt it knew about, altering about 240 entries fooled the blocks. So each receipt also carries a signed fingerprint, which caught it every time." |
 | Can the office print two versions of history? | "Yes, if it tampers with our software. Then old and new receipts contradict each other, and both are signed by the office." |
 | What if the deposit is never recorded? | "If the receipt came from our software, later receipts still carry it. A handwritten receipt gets around us, so members must ask for the QR one." |
-| Can someone read my records from a receipt? | MVP: "Records are encrypted before they are blended, so a receipt does not show anyone else's details." After the auditor's lock is built, add: "Only the outside auditor holds the key." |
+| Can someone read my records from a receipt? | "Records are encrypted before they are blended, and only the auditor's key opens them. In this demo that key sits in the same browser." |
 | Who brings back 30% of receipts? | "Catching a change needs one or a few. 30% is the emergency case." |
 | Is this new? | Use the sentence under "WHAT IS NEW" in `docs/PRD.md`. Name Haber and Stornetta (1991) and Rivest and Smith's floating receipts (2007) before a judge does |
 | Why no AI? | "A missing deposit has to be proved, not predicted." |
