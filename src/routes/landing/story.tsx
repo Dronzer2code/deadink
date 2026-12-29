@@ -27,7 +27,7 @@ export function Places() {
           {PLACES.map(({ label, icon: Icon, x }, i) => (
             <li
               key={label} style={at(x, 1106, 200, 56)}
-              className={cn("abs flex h-14 items-center gap-4 p-2", i % 2 ? "border border-tile-line p-[7px]" : "bg-tile")}
+              className={cn("abs flex h-14 items-center gap-4 p-2 lg:gap-2 desk:gap-4", i % 2 ? "border border-tile-line p-[7px]" : "bg-tile")}
             >
               <span className="grid size-10 shrink-0 place-items-center bg-icon text-white"><Icon strokeWidth={1.5} className="size-5" aria-hidden /></span>
               <span className="text-bullet text-ink lg:text-[16px] desk:text-bullet">{label}</span>
@@ -165,7 +165,7 @@ const CARDS: Card[] = [
 
 const LOOKS = {
   royal: { card: "bg-royal on-dark", title: "text-white", text: "text-on-royal" },
-  stone: { card: "bg-stone", title: "text-heading", text: "text-body" },
+  stone: { card: "bg-stone", title: "text-heading", text: "text-copy" },
   photo: { card: "on-dark", title: "text-white desk:w-[442px] desk:text-center", text: "text-white desk:w-[442px] desk:text-center" },
 };
 

@@ -23,7 +23,7 @@ export function Questions() {
             <Lines text={["Hard Questions,", "Honest Answers"]} />
           </h2>
         </Reveal>
-        <p className="abs mx-auto mt-5 max-w-[507px] text-center text-body text-body desk:mt-0 desk:max-w-none" style={at(420, 5917.6, 600)}>
+        <p className="abs mx-auto mt-5 max-w-[507px] text-center text-body text-copy desk:mt-0 desk:max-w-none" style={at(420, 5917.6, 600)}>
           <Lines text={["DeadInk has no customers yet, so there are no reviews to show.", "These are the hard questions, with the answers we can stand behind."]} />
         </p>
         <ul className="mt-10 grid gap-4 lg:grid-cols-3 lg:gap-2.5 desk:mt-0 desk:block">
@@ -100,7 +100,7 @@ export function Footer() {
       <div className="canvas px-4 pt-14 pb-6 md:px-6 lg:px-8 desk:h-[413px] desk:p-0">
         <div className="flex items-center gap-3 text-ink desk:contents">
           <span className="abs block" style={at(42, 7374, 146, 132)}><Mark className="h-[60px] w-[66px] md:h-[100px] md:w-[110px] desk:h-[132px] desk:w-[146px]" /></span>
-          <span aria-hidden className="abs text-[64px] leading-none font-semilight tracking-[-0.065em] md:text-[110px] desk:text-wordmark" style={at(224.7, 7374.5)}>DEADINK</span>
+          <span aria-hidden className="abs text-[56px] leading-none font-semilight tracking-[-0.065em] sm:text-[64px] md:text-[110px] desk:text-wordmark" style={at(224.7, 7374.5)}>DEADINK</span>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-3 desk:contents">
           {COLUMNS.map(({ head, x, links }) => (

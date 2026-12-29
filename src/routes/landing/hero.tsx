@@ -56,7 +56,7 @@ export function Hero() {
         <div className="relative z-10 mt-auto pt-[290px] md:pt-[330px] lg:pt-[260px] desk:static desk:p-0">
           <h1 aria-label="Delete one here. It comes back." className="text-white">
             <span aria-hidden="true">
-              <span className="abs block text-[48px] leading-none tracking-[-0.02em] whitespace-nowrap sm:text-[56px] md:inline md:text-[72px] lg:text-[98px] desk:block desk:text-hero-1" style={at(40, 592.4)}>DELETE ONE</span>{" "}
+              <span className="abs block text-[48px] leading-none tracking-[-0.02em] whitespace-nowrap sm:text-[56px] md:mr-[0.22em] md:inline md:text-[72px] lg:text-[98px] desk:block desk:text-hero-1" style={at(40, 592.4)}>DELETE ONE</span>{" "}
               <span className="abs block text-[48px] leading-none tracking-[-0.02em] sm:text-[56px] md:inline md:text-[72px] lg:text-[98px] desk:block desk:text-hero-1" style={at(1084, 592.4)}>HERE</span>
               <span className="abs mt-1 block text-right text-[42px] leading-none font-semilight tracking-[-0.024em] whitespace-nowrap sm:text-[50px] md:text-[85px] lg:text-[115px] desk:mt-0 desk:w-[1100px] desk:text-hero-2" style={at(294, 749.8)}>IT COMES BACK</span>
             </span>

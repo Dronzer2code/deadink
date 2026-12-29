@@ -24,7 +24,7 @@ export function ReceiptSlip({ payload, entry, paper = 80 }: { payload: Uint8Arra
       </p>
       <p className="mt-2 mb-3 text-[48px] leading-[56px]">{rupees(entry.paise)}</p>
       <QrCode link={receiptLink(payload)} label={`QR code of receipt ${entry.n}`} printWidth={PRINT_WIDTH[paper]} />
-      <p className="mt-3 text-small text-body">Checked at the audit.</p>
+      <p className="mt-3 text-small text-copy">Checked at the audit.</p>
       <p className="text-small text-muted">Simulated record</p>
     </article>
   );

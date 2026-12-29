@@ -26,7 +26,7 @@
   --color-stone: #e0e0e0;
   --color-ink: #000c13;
   --color-heading: #101828;
-  --color-body: #393b3d;
+  --color-copy: #393b3d; /* body text colour; "text-body" is the size */
   --color-quote: #364153;
   --color-muted: #545456;
   --color-muted-2: #6a7282;

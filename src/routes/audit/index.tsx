@@ -130,23 +130,23 @@ function Desk({ demo }: { demo: Demo }) {
           <div className="mt-5 grid gap-6 lg:grid-cols-3">
             <div>
               <ArrowButton variant="outline" className="w-full" disabled={collecting} onClick={takeOne}>Take one from the Pocket</ArrowButton>
-              <p className="mt-2 text-small text-body">Stands in for a customer handing over a receipt.</p>
+              <p className="mt-2 text-small text-copy">Stands in for a customer handing over a receipt.</p>
             </div>
             <div>
               <ArrowButton variant="outline" className="w-full" busy={collecting} onClick={collectTen}>Collect ten receipts</ArrowButton>
-              <p className="mt-2 text-small text-body">
+              <p className="mt-2 text-small text-copy">
                 {receipts.length > 60 ? "Ten receipts rebuild up to 60 entries. This book has more, so some will stay missing." : "This set was chosen in advance because it is known to work."}
               </p>
             </div>
             <div>
-              <div className="flex flex-col gap-2 md:flex-row lg:flex-col xl:flex-row">
-                <ArrowButton variant="outline" className="flex-1" disabled={collecting} onClick={() => tryForged("falseContent")}>Signed, but false</ArrowButton>
-                <ArrowButton variant="outline" className="flex-1" disabled={collecting} onClick={() => tryForged("badSignature")}>Bad signature</ArrowButton>
+              <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <ArrowButton variant="outline" className="w-full min-w-0" disabled={collecting} onClick={() => tryForged("falseContent")}>Signed, but false</ArrowButton>
+                <ArrowButton variant="outline" className="w-full min-w-0" disabled={collecting} onClick={() => tryForged("badSignature")}>Bad signature</ArrowButton>
               </div>
-              <p className="mt-2 text-small text-body">Try a forged receipt. Both should be refused.</p>
+              <p className="mt-2 text-small text-copy">Try a forged receipt. Both should be refused.</p>
             </div>
           </div>
-          {wiped && loaded.length < chooseTen(receipts.length).length && <p className="mt-6 text-small text-body">Below 30% of receipts a full rebuild is risky, unless the receipts are well spread like this set.</p>}
+          {wiped && loaded.length < chooseTen(receipts.length).length && <p className="mt-6 text-small text-copy">Below 30% of receipts a full rebuild is risky, unless the receipts are well spread like this set.</p>}
         </section>
 
         <Confirm

@@ -16,8 +16,8 @@ export function AppShell({ title, intro, reset, children }: { title: string; int
       <main id="content" tabIndex={-1} className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-8 pb-10 outline-none md:px-6 lg:px-8 lg:pt-16 desk:px-10">
         <div className="no-print mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div>
-            <h1 className="text-[40px] leading-[44px] text-heading lg:text-h2">{title}</h1>
-            {intro && <p className="mt-3 max-w-[70ch] text-body text-body">{intro}</p>}
+            <h1 className="text-[40px] leading-[44px] text-heading lg:text-h2 lg:leading-[73.33px]">{title}</h1>
+            {intro && <p className="mt-3 max-w-[70ch] text-body text-copy">{intro}</p>}
           </div>
           {reset && <StartAgain />}
         </div>
@@ -82,7 +82,7 @@ export function Confirm({ ref, title, text, action, danger, onConfirm }: {
   return (
     <dialog ref={dialog} aria-labelledby={id} className="m-auto w-[min(480px,calc(100%-32px))] bg-white p-8 text-left text-ink">
       <h2 id={id} className="text-card">{title}</h2>
-      <p className="mt-3 text-body text-body">{text}</p>
+      <p className="mt-3 text-body text-copy">{text}</p>
       <div className="mt-8 flex flex-col-reverse gap-3 md:flex-row md:justify-end">
         <ArrowButton ref={cancel} variant="outline" onClick={() => dialog.current?.close()}>Cancel</ArrowButton>
         <ArrowButton

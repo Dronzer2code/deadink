@@ -60,11 +60,11 @@ function RebuildChart() {
       {points.map(({ share }, i) => (
         <span key={share} aria-hidden className="absolute top-full mt-3 -translate-x-1/2 text-micro text-[#565656]" style={{ left: `${(i * 100) / 6}%` }}>{share}%</span>
       ))}
-      <table className="sr-only">
+      <div className="sr-only"><table>
         <caption>Simulated: share of a wiped 400-entry register restored</caption>
         <thead><tr><th>Receipts collected</th><th>Average</th><th>Worst run</th><th>Runs</th></tr></thead>
         <tbody>{points.map((p) => <tr key={p.share}><td>{p.share}%</td><td>{p.mean}%</td><td>{p.worst}%</td><td>{p.runs}</td></tr>)}</tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

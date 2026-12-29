@@ -22,7 +22,7 @@ export default function Receipt() {
       {receipt ? <Slip receipt={receipt} /> : (
         <section className="mx-auto max-w-[552px] bg-white p-8 text-center lg:p-12">
           {hash.length > 1 ? (
-            <><h2 className="text-card">This receipt could not be read.</h2><p className="mt-3 text-body text-body">Scan the code again, holding the phone still.</p></>
+            <><h2 className="text-card">This receipt could not be read.</h2><p className="mt-3 text-body text-copy">Scan the code again, holding the phone still.</p></>
           ) : (
             <><h2 className="text-card">No receipt here yet.</h2><ArrowLink to="/counter" variant="ink" className="mt-6">Make a deposit</ArrowLink></>
           )}
@@ -65,7 +65,7 @@ function Slip({ receipt }: { receipt: ReceiptData }) {
         {saveFailed && <p role="alert" className="text-small text-danger">The image could not be saved. Take a screenshot instead.</p>}
         <ArrowButton variant="outline" onClick={showFull}>Show full screen</ArrowButton>
         <ArrowButton variant="outline" onClick={() => print()}>Print</ArrowButton>
-        <fieldset className="flex items-center gap-5 text-small text-body">
+        <fieldset className="flex items-center gap-5 text-small text-copy">
           <legend className="sr-only">Paper width</legend>
           {([80, 58] as const).map((size) => (
             <label key={size} className="flex h-11 items-center gap-2">

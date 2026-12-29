@@ -86,13 +86,13 @@ function Closed({ demo }: { demo: Demo }) {
   return demo.office ? (
     <>
       <p className="text-card">The books are back, but this office's keys were wiped.</p>
-      <p className="mt-3 text-body text-body">New deposits need a new book.</p>
+      <p className="mt-3 text-body text-copy">New deposits need a new book.</p>
       <div className="mt-6"><StartAgain look="ink" /></div>
     </>
   ) : (
     <>
       <p className="text-card">The office database is gone.</p>
-      <p className="mt-3 text-body text-body">The receipts are not. They are in people's pockets.</p>
+      <p className="mt-3 text-body text-copy">The receipts are not. They are in people's pockets.</p>
       <ArrowLink to="/audit" variant="ink" className="mt-6">Rebuild it at the audit</ArrowLink>
     </>
   );
@@ -154,7 +154,7 @@ function Field({ label, help, error, ...input }: { label: string; help?: string;
   const note: ReactNode = error ?? help;
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-small text-body">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-small text-copy">{label}</label>
       <input
         id={id} {...input} aria-invalid={error ? true : undefined} aria-describedby={note ? `${id}-note` : undefined}
         className={`h-12 w-full border bg-white px-4 text-ui text-ink tabular-nums ${error ? "border-danger" : "border-control"}`}

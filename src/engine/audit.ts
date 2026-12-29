@@ -21,7 +21,12 @@ export type Verdict =
   | { code: "CHANGED"; covered: number; findings: Finding[] }
   | { code: "REBUILT"; covered: number; findings: Finding[]; recovered: number; total: number; stillMissing: number[] }
   | { code: "NEED_MORE_RECEIPTS"; covered: number; findings: Finding[]; reason: NeedMoreReason }
+  /** Receipts up to `after` tell one history, those from `before` on another. */
+  | { code: "TWO_VERSIONS"; covered: number; after: number; before: number; versions: Version[] }
   | { code: "CONTRADICTION"; receipts: number[] };
+
+/** One entry on which older and newer receipts disagree. Null: not in that history. */
+export type Version = { n: number; older: Entry | null; newer: Entry | null };
 
 export type AuditResult = {
   /** Null when no receipt was usable. */
@@ -40,6 +45,8 @@ export type Auditor = {
 type Equation = { coefficients: Bytes; remainder: Bytes };
 
 const LOCK_BATCH = 50;
+/** Trying every split costs two audits per receipt, so large sets skip it. */
+const MOST_TO_SPLIT = 30;
 
 const isZero = (bytes: Uint8Array) => bytes.every((byte) => byte === 0);
 const coefficientOf = (equation: Equation, n: number) =>
@@ -302,6 +309,34 @@ export function createAuditor(keys: AuditKeys): Auditor {
     return acceptAll(await Promise.all([...values].map(open))) ? conclude() : refused;
   }
 
+  /**
+   * Tampered receipt software prints a second history. Each side then makes sense
+   * alone. Reported only when exactly one split of the receipts explains everything.
+   */
+  async function findSplit(books: Entry[], receipts: Receipt[]): Promise<Verdict | null> {
+    const alone = async (side: Receipt[]) => {
+      const verdict = await decide(books, side);
+      return verdict.code === "BALANCED" ? [] : verdict.code === "CHANGED" ? verdict.findings : null;
+    };
+    const inBooks = new Map(books.map((entry) => [entry.n, entry]));
+    const splits: Verdict[] = [];
+    for (let cut = 1; cut < receipts.length; cut++) {
+      const after = receipts[cut - 1].entry.n;
+      const [older, newer] = await Promise.all([alone(receipts.slice(0, cut)), alone(receipts.slice(cut))]);
+      if (!older || !newer) continue;
+      const told = (findings: Finding[], n: number) => findings.find((f) => f.n === n)?.original ?? inBooks.get(n) ?? null;
+      const versions = [...new Set([...older, ...newer].map((f) => f.n))]
+        .filter((n) => n <= after)
+        .sort((a, b) => a - b)
+        .map((n): Version => ({ n, older: told(older, n), newer: told(newer, n) }))
+        .filter(({ older: a, newer: b }) => !a || !b || !equalBytes(encodeEntry(a), encodeEntry(b)));
+      if (versions.length) {
+        splits.push({ code: "TWO_VERSIONS", covered: receipts.at(-1)!.entry.n, after, before: receipts[cut].entry.n, versions });
+      }
+    }
+    return splits.length === 1 ? splits[0] : null;
+  }
+
   return {
     async audit(books, payloads, onProgress) {
       const ids = payloads.map(toBase64);
@@ -317,7 +352,10 @@ export function createAuditor(keys: AuditKeys): Auditor {
         seen.add(id);
       });
       receipts.sort((a, b) => a.entry.n - b.entry.n);
-      const verdict = receipts.length ? await decide(books, receipts, onProgress) : null;
+      let verdict = receipts.length ? await decide(books, receipts, onProgress) : null;
+      if (verdict?.code === "CONTRADICTION" && receipts.length <= MOST_TO_SPLIT) {
+        verdict = (await findSplit(books, receipts)) ?? verdict;
+      }
       return { verdict, accepted: receipts.map((receipt) => receipt.entry.n), rejected };
     },
   };

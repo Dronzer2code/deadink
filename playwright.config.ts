@@ -9,7 +9,7 @@ const phone = { viewport: { width: 390, height: 844 }, hasTouch: true };
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
-  workers: 6,
+  workers: 3, // kept low on purpose: more can exhaust an 8 GB laptop
   timeout: 25_000,
   expect: { timeout: 6000 },
   reporter: [["list"]],

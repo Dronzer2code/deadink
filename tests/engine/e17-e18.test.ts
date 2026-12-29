@@ -19,18 +19,33 @@ async function fromAlteredLog(book: TestBook, target: number, numbers: number[])
   return { altered, payloads };
 }
 
-test("E17: the victim's receipt against later altered receipts is refused", async () => {
+test("E17: later receipts that carry an altered entry are exposed, never believed", async () => {
   const r = random("E17");
   const set = await books(5, 100, r);
   await repeat(100, async (i) => {
     const book = set[i % set.length];
     const target = integer(r, 1, 50);
-    const { altered, payloads } = await fromAlteredLog(book, target, pick(r, 51, 100, 2));
+    const { altered, payloads } = await fromAlteredLog(book, target, pick(r, 61, 100, 2));
     const shown = book.entries.map((entry) => (entry.n === target ? altered : entry));
+    const honest = [await book.receipt(target), await book.receipt(60)];
     for (const list of [shown, book.entries, book.without([target])]) {
-      const { verdict } = await book.audit(list, [await book.receipt(target), ...payloads]);
-      expect(verdict?.code).toBe("CONTRADICTION");
+      for (const older of [honest, honest.slice(0, 1), honest.slice(1)]) {
+        const { verdict } = await book.audit(list, [...older, ...payloads]);
+        // One split only: the signed original on one side, the altered entry on the other.
+        expect(verdict).toMatchObject({ code: "TWO_VERSIONS", versions: [{ n: target, older: book.entries[target - 1], newer: altered }] });
+      }
     }
+  });
+});
+
+test("E21: honest receipts are never described as two histories", async () => {
+  const r = random("E21");
+  const set = await books(5, 100, r);
+  await repeat(100, async (i) => {
+    const book = set[i % set.length];
+    const list = book.edited(r, pick(r, 1, 50, 2)).filter((entry) => entry.n !== 7);
+    const { verdict } = await book.audit(list, await book.receipts(pick(r, 51, 100, 4)));
+    expect(verdict?.code).toBe("CHANGED");
   });
 });
 

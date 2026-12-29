@@ -21,7 +21,7 @@ export default function Books() {
 function Attacked() {
   return (
     <section className="night on-dark px-6 py-16 text-white lg:px-14 lg:py-24">
-      <h2 className="text-[40px] leading-[44px] lg:text-h2">0 entries left.</h2>
+      <h2 className="text-[40px] leading-[44px] lg:text-h2 lg:leading-[73.33px]">0 entries left.</h2>
       <p className="mt-4 text-body text-on-night">Receipts and the auditor kit are kept elsewhere.</p>
       <div className="mt-10 flex flex-col gap-3 md:flex-row">
         <ArrowLink to="/audit" variant="white">Rebuild from receipts</ArrowLink>
