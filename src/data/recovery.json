@@ -1,0 +1,48 @@
+{
+  "note": "Simulated, made-up records. Written by scripts/recovery-sweep.ts.",
+  "entries": 400,
+  "points": [
+    {
+      "share": 0,
+      "runs": 100,
+      "mean": 0,
+      "worst": 0
+    },
+    {
+      "share": 10,
+      "runs": 300,
+      "mean": 13.4,
+      "worst": 10
+    },
+    {
+      "share": 20,
+      "runs": 1000,
+      "mean": 95.9,
+      "worst": 64
+    },
+    {
+      "share": 30,
+      "runs": 3000,
+      "mean": 99,
+      "worst": 86
+    },
+    {
+      "share": 40,
+      "runs": 300,
+      "mean": 99.5,
+      "worst": 96.5
+    },
+    {
+      "share": 50,
+      "runs": 300,
+      "mean": 99.8,
+      "worst": 98
+    },
+    {
+      "share": 60,
+      "runs": 300,
+      "mean": 99.8,
+      "worst": 98
+    }
+  ]
+}

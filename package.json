@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "sweep": "vite-node scripts/recovery-sweep.ts"
+    "sweep": "node scripts/recovery-sweep.ts"
   },
   "dependencies": {
     "@noble/curves": "2.5.2",
