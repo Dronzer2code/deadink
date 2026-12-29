@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vite/
+*.local
+.env*
+
+# Another designer's work. For local comparison only. Never publish.
+docs/design-reference/
+/*.webp

@@ -1,0 +1,82 @@
+{
+ "note": "Test keys only. Never use them for real data.",
+ "bookId": "01020304",
+ "k0": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+ "ed25519Seed": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+ "ed25519PublicKey": "Kay64UG8yvCyLhqU000LxzYeUm0L_hLIl5S8kyKWbdc",
+ "entries": [
+  {
+   "n": 1,
+   "time": 1798761660,
+   "member": 1001,
+   "type": 1,
+   "paise": 50000,
+   "label": "Test 1"
+  },
+  {
+   "n": 2,
+   "time": 1798761720,
+   "member": 1002,
+   "type": 1,
+   "paise": 100000,
+   "label": "Test 2"
+  },
+  {
+   "n": 3,
+   "time": 1798761780,
+   "member": 1003,
+   "type": 1,
+   "paise": 150000,
+   "label": "सीता"
+  },
+  {
+   "n": 4,
+   "time": 1798761840,
+   "member": 1004,
+   "type": 1,
+   "paise": 200000,
+   "label": "Test 4"
+  },
+  {
+   "n": 5,
+   "time": 1798761900,
+   "member": 1005,
+   "type": 1,
+   "paise": 250000,
+   "label": "Test 5"
+  },
+  {
+   "n": 6,
+   "time": 1798761960,
+   "member": 1006,
+   "type": 1,
+   "paise": 300000,
+   "label": "Test 6"
+  },
+  {
+   "n": 7,
+   "time": 1798762020,
+   "member": 1007,
+   "type": 1,
+   "paise": 350000,
+   "label": "Test 7"
+  },
+  {
+   "n": 8,
+   "time": 1798762080,
+   "member": 1008,
+   "type": 1,
+   "paise": 400000,
+   "label": "Test 8"
+  }
+ ],
+ "expected": {
+  "entry3": "000000036b36ed34000003eb010000000249f0e0a4b8e0a580e0a4a4e0a4be00",
+  "locked1": "ad84c2071ce15c32dc95892423c7542df5440082ac61743b8042a302e4509e34033b3b355db999ff",
+  "locked3": "9859f31060a4a3ca2de6e84d776eabb452fcde79d42e03b5c8d8e47bc855e98f0aafeb648e48616f",
+  "coefficientsReceipt8Block0": "6f6e8fe93f42dc",
+  "receipt8Block0": "dc8d0c607ccbe9bdb238a768295217d1900975bcad8b55960c20b991cb224d1c34536abd9250d127",
+  "receipt8Fingerprint": "ddb351953e1368f141fea84911cbc2d3",
+  "receipt8Payload": "0101020304000000086b36ee60000003f001000000061a8054657374203800000000000000dc8d0c607ccbe9bdb238a768295217d1900975bcad8b55960c20b991cb224d1c34536abd9250d127c37eceb1a6d2bed4fa5a77fc4bb0f272a1dc34d9f934edd23ae1abbd98f5c48ee886bb677690e09f253a1d0df429f4cdc2c98d6d47f9242c808b931e0d6d0c47a13f68af2f6a2985623baba9e80d8572e361ada5b8c9ac1225dbf1edd50fa96aff15d2c9e101ff9ead1f77eefaae5ffaf834bc864ff53579130388c67dbeee0ef47066bf56c0add35f1d0f33a84bc6d2601755fe605eb8bdb39590576dcf7b12f769c82f11bf41392d63d9a03af00ad3345e99b80d0678bec53964eb39adf22d5a374c9b19172b1fddb351953e1368f141fea84911cbc2d3b0aefdfeba1b465b573bca89be7453f3e01870b41c92780dcccb31f66c64ad7bf56666659a6213e33f330e866902af4ebcef4cd3aabc9ffc349cb87013ecab08"
+ }
+}
