@@ -157,3 +157,9 @@ dialog::backdrop { background: rgb(0 12 19 / 0.6); }
   body { background: #fff; }
   .no-print { display: none !important; }
 }
+
+@media print {
+  .receipt-slip { width: 100%; max-width: none; padding-block: 4mm; }
+  .receipt-qr { width: var(--print-width); margin-inline: auto; }
+  .receipt-qr svg { width: 100%; height: 100%; print-color-adjust: exact; }
+}
