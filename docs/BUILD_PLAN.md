@@ -11,7 +11,7 @@ Tells a build agent what to do, in what order, and when each step is finished.
 | 0 | Open: 0.1, 0.2, 0.3 and 0.5 need the user. 0.4 is replaced by the finished `/receipt` page |
 | 1 to 4 | Built and tested |
 | 5 | Not deployed. Needs a host and the user's approval |
-| 6 | README written. Video and slides open |
+| 6 | README, slides (`submission/deadink-slides.pptx`), screenshots and a silent captioned demo video (`submission/deadink-demo.webm`) made. Open: team names, voice-over if wanted, repository link, submitting |
 | 7 | Built: auditor's lock, printing, `TWO_VERSIONS`, offline install. Open: trial with 20 people |
 
 ## READ BEFORE STARTING
@@ -37,7 +37,7 @@ Agent work is not what limits these dates. The code and texts come to roughly 90
 | 0.2 | Ask contact@beyondtomorrowsummit.com: which date is enforced, video length, team size, rule on AI-assisted coding | USER | Answers added to `docs/RESEARCH.md` |
 | 0.3 | Choose host and domain | USER | Name recorded in `docs/TRD.md` |
 | 0.4 | Make one page that shows a version 16 QR code with the payload from `docs/engine-reference/test-vectors.json`, and a printable copy. Deploy it to the chosen HTTPS host as a private preview | Agent, after the USER approves the deployment | Page opens on a phone |
-| 0.4b | Choose or approve pictures A to R (`docs/DESIGN.md`, section 5). Until then, slots use the specified gradients | USER | Files and licences recorded in the README |
+| 0.4b | Approve or replace pictures A to R. CC0 pictures are in place (`docs/IMAGE_CREDITS.md`) | USER | Approved |
 | 0.5 | Scan tests S1 and S3 on two phones (`docs/TEST_PLAN.md`) | USER | Results recorded. If they fail, apply the fallback in `docs/TEST_PLAN.md` before step 2 |
 
 ## STEP 1: PROJECT AND ENGINE

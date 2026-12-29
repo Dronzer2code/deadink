@@ -4,6 +4,16 @@
 
 Defines what must pass before DeadInk is demonstrated or submitted. Expected numbers come from the planning prototype in `docs/engine-reference/`, which reproduced the source brief's results. Formats are in `docs/TRD.md`; screens and visual checks in `docs/DESIGN.md`.
 
+## RESULTS SO FAR, 29 December 2026
+
+| Set | Result |
+|---|---|
+| Engine, E1 to E21 and formats | 46 of 46 pass |
+| Flow, offline, accessibility, printing, simulated camera, in Chromium at 1440 and 390 px | 32 of 32 pass |
+| WebKit (Safari's engine) | NOT RUN. The browser download did not finish. Run `npx playwright install webkit`, then `npm run test:e2e` |
+| Real phones, S1 to S5 | NOT RUN. Needs a person and an HTTPS address |
+| Contrast of text over pictures | Estimated only. Automated checks cannot measure it |
+
 ## ENGINE TESTS (Vitest)
 
 Books of 400 made-up entries unless stated. Randomised tests MUST print their seed so a failure can be repeated.

@@ -115,5 +115,4 @@ MUST say "we have not found". MUST NOT say "first" or "nobody".
 - Whether the organisers enforce 2 or 10 January. Working rule: register before 23:59 IST on 1 January, submit by 9 January.
 - Name clearance for "DeadInk". No trade mark or name search has been done.
 - Hero sky: exact match to the reference, or the readable version. The white headline has as little as 1.35:1 contrast in the exact version. Default: exact, as the user asked. `docs/DESIGN.md`, section 8, recommends the readable one.
-- Sources and licences for landing pictures A to R (`docs/DESIGN.md`, section 5).
 - Legal position on encrypted data about other people. Needed before a pilot, not for the demo.

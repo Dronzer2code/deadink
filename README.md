@@ -65,6 +65,8 @@ npm run test:e2e         # the whole demo, offline use, printing, accessibility
 npm run sweep            # measures the recovery chart again: about 6 minutes
 ```
 
+The browser tests have passed in Chromium. They have not been run in Safari's engine yet, and scanning has not been tried on real phones.
+
 ## Deploy
 
 `npm run build` writes a static site to `dist/`. Any static host with HTTPS works, as long as unknown paths are sent to `index.html`. Settings for Netlify, Cloudflare Pages (`public/_headers`, `public/_redirects`) and Vercel (`vercel.json`) are included.

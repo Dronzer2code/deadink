@@ -540,6 +540,8 @@ A source-code link MAY be added to column 2 when its address exists. The address
 
 ## 5. PICTURE SLOTS
 
+**Built:** every slot is filled with CC0 pictures. Sources and changes are in `docs/IMAGE_CREDITS.md`. Slot A is delivered wider than listed: 650 x 910 at CSS x 120, so its left side can fade out.
+
 No slot may use the reference's own photographs. Each needs a licensed or generated picture that matches this brief. Supply files at twice the CSS size, as AVIF or WebP with a JPEG fallback. Until a picture exists, fill the slot with the gradient of its two listed colours. Never show a broken image.
 
 | Id | CSS size | Crop and subject | Light | Colours |
@@ -564,7 +566,7 @@ No slot may use the reference's own photographs. Each needs a licensed or genera
 | R | 1360 x 525 | Out-of-focus cosmos flowers, right half brighter | Night | `#01469b` to `#030a1c`, pinks |
 
 - People in pictures MUST NOT be named, quoted or presented as customers.
-- The README MUST list the source and licence of each final picture. Those sources are UNKNOWN today.
+- `docs/IMAGE_CREDITS.md` lists the source and licence of each picture. CC0 does not include model releases, so people in pictures MUST stay unnamed.
 - Decorative pictures use `alt=""`. Slot D uses alt text "Illustration of Kamala, a made-up example".
 
 ## 6. APP SHELL (derived)
