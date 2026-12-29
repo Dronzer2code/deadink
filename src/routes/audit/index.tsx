@@ -6,7 +6,7 @@ import { chooseTen, type Finding } from "@/engine/audit";
 import { count } from "@/lib/format";
 import { restore, type Demo } from "@/store/demo";
 import { DifferencesSheet, Result } from "./result";
-import { Scanner, type CameraState } from "./scanner";
+import { Scanner, type CameraState, type Problem } from "./scanner";
 import { useAudit } from "./use-audit";
 
 /** Pause between the ten receipts, so people can follow the count. */
@@ -48,8 +48,9 @@ function Desk({ demo }: { demo: Demo }) {
     setNotice(null);
     void add(payloads);
   }, [add]);
-  const unreadable = useCallback((problem: "image" | "code") => {
+  const unreadable = useCallback((problem: Problem) => {
     if (problem === "code") reject("NOT_A_RECEIPT");
+    else if (problem === "repeat") reject("DUPLICATE");
     else setNotice("No receipt found in this picture. Load another image.");
   }, [reject]);
 

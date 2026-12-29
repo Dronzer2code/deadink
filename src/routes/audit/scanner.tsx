@@ -5,6 +5,8 @@ import { loadDecoder, readCodes } from "@/qr/decode";
 import { payloadFromLink } from "@/qr/encode";
 
 export type CameraState = "off" | "asking" | "on" | "none" | "denied";
+/** Why a picture or a scanned code was not used. */
+export type Problem = "image" | "code" | "repeat";
 const HINT_AFTER_MS = 8000;
 const SAME_CODE_MS = 3000;
 
@@ -12,7 +14,7 @@ export function Scanner({ camera, onCamera, onPayloads, onUnreadable, isLoaded }
   camera: CameraState;
   onCamera: (state: CameraState) => void;
   onPayloads: (payloads: Uint8Array[]) => void;
-  onUnreadable: (problem: "image" | "code") => void;
+  onUnreadable: (problem: Problem) => void;
   isLoaded: (payload: Uint8Array) => boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -55,7 +57,8 @@ export function Scanner({ camera, onCamera, onPayloads, onUnreadable, isLoaded }
     if (repeated) return;
     const payload = payloadFromLink(text);
     if (!payload) onUnreadable("code");
-    else if (!isLoaded(payload)) onPayloads([payload]);
+    else if (isLoaded(payload)) onUnreadable("repeat");
+    else onPayloads([payload]);
   }
 
   async function start() {

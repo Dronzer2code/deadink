@@ -24,8 +24,8 @@ export function Hero() {
       <div className="canvas flex min-h-[708px] flex-col px-4 pb-8 md:min-h-[748px] md:px-6 lg:px-8 desk:block desk:h-[1040px] desk:p-0">
         <Picture
           slot="a" eager
-          className="abs absolute top-[210px] left-1/2 aspect-[53/91] w-4/5 max-w-[420px] -translate-x-1/2 md:top-[90px] md:w-3/5 lg:left-[16%] lg:w-[398px] lg:translate-x-0"
-          style={at(240, 130, 530, 910)}
+          className="abs absolute top-[210px] left-1/2 aspect-[65/91] w-[96%] max-w-[500px] -translate-x-[56%] md:top-[90px] md:w-[70%] lg:left-[8%] lg:w-[488px] lg:translate-x-0 desk:max-w-none"
+          style={at(120, 130, 650, 910)}
         />
 
         <ul className="hidden text-white desk:block">
