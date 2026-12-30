@@ -7,11 +7,13 @@ const loaders = {
   receipt: () => import("./routes/receipt"),
   books: () => import("./routes/books"),
   audit: () => import("./routes/audit"),
+  copy: () => import("./routes/copy"),
 };
 const Counter = lazy(loaders.counter);
 const Receipt = lazy(loaders.receipt);
 const Books = lazy(loaders.books);
 const Audit = lazy(loaders.audit);
+const Copy = lazy(loaders.copy);
 
 /** The router does not scroll to "#section" links or back to the top by itself. */
 function ScrollToPlace() {
@@ -29,7 +31,7 @@ export function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       Object.values(loaders).forEach((load) => void load().catch(() => undefined));
-      void import("./worker/client").then(({ startAuditWorker }) => startAuditWorker()).catch(() => undefined);
+      void import("./worker/client").then(({ startEngineWorker }) => startEngineWorker()).catch(() => undefined);
       void import("./qr/decode").then(({ loadDecoder }) => loadDecoder()).catch(() => undefined);
     }, 1500);
     return () => clearTimeout(timer);
@@ -45,6 +47,7 @@ export function App() {
           <Route path="/receipt" element={<Receipt />} />
           <Route path="/books" element={<Books />} />
           <Route path="/audit" element={<Audit />} />
+          <Route path="/copy" element={<Copy />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

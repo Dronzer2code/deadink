@@ -21,13 +21,13 @@ export function coefficientRow(seed: Uint8Array, n: number, b: number): Promise<
 export const coefficientRows = (seed: Uint8Array, n: number): Promise<Bytes[]> =>
   Promise.all(Array.from({ length: BLOCKS }, (_, b) => coefficientRow(seed, n, b)));
 
-/** Six blends of locked entries 1 to n-1. `locked[j - 1]` is entry j. */
-export async function blendBlocks(seed: Uint8Array, locked: Uint8Array[], n: number): Promise<Bytes> {
+/** Six blends of locked entries 1 to n-1. `locked` is packed: entry j starts at (j - 1) * 40. */
+export async function blendBlocks(seed: Uint8Array, locked: Uint8Array, n: number): Promise<Bytes> {
   const rows = await coefficientRows(seed, n);
   const blocks = new Uint8Array(BLEND_BYTES);
   rows.forEach((row, b) => {
     for (let j = 1; j < n; j++) {
-      addScaled(blocks, b * LOCKED_BYTES, locked[j - 1], 0, LOCKED_BYTES, row[j - 1]);
+      addScaled(blocks, b * LOCKED_BYTES, locked, (j - 1) * LOCKED_BYTES, LOCKED_BYTES, row[j - 1]);
     }
   });
   return blocks;

@@ -1,14 +1,13 @@
 import { AuditBand } from "./audit-band";
 import { Footer, NightCall, Questions } from "./closing";
 import { Hero } from "./hero";
-import { pointAt, Results } from "./results";
+import { Results } from "./results";
 import { Cards, Places, Portrait, ToolsHeading } from "./story";
 
-const thirty = pointAt(30);
 const rebuildText = [
-  `Everything wiped? With 30% of receipts,`,
-  `simulated tests brought back about ${Math.round(thirty.mean)}%`,
-  `on average, ${thirty.worst}% in the worst run.`,
+  "Everything wiped? One saved phone copy",
+  "brings back every entry up to its time.",
+  "With paper alone, below 30% is risky.",
 ];
 
 export default function Landing() {

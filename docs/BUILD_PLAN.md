@@ -4,7 +4,7 @@
 
 Tells a build agent what to do, in what order, and when each step is finished.
 
-## CURRENT STATE, 29 December 2026
+## CURRENT STATE, 30 December 2026
 
 | Step | State |
 |---|---|
@@ -13,10 +13,13 @@ Tells a build agent what to do, in what order, and when each step is finished.
 | 5 | Not deployed. Needs a host and the user's approval |
 | 6 | README, slides (`submission/deadink-slides.pptx`), screenshots and a silent captioned demo video (`submission/deadink-demo.webm`) made. Open: team names, voice-over if wanted, repository link, submitting |
 | 7 | Built: auditor's lock, printing, `TWO_VERSIONS`, offline install. Open: trial with 20 people |
+| 8 | Built and tested in Chromium: phone copy and moving code (`docs/COPY_SPEC.md`), decided by the user on 30 December. Open: real phones (S6 to S11), the demo video, patent check before any pilot |
+
+All tests were run again after step 8 (`docs/TEST_PLAN.md`). Slides and screenshots were made again for the new flow. The video still shows the old flow and MUST be recorded again with `scripts/record-demo.ts`.
 
 ## READ BEFORE STARTING
 
-`docs/PRD.md`, `docs/MVP.md`, `docs/TRD.md`, then the document named in each step. `AGENT.md` applies to any new `.md` file.
+`docs/PRD.md`, `docs/MVP.md`, `docs/TRD.md`, `docs/COPY_SPEC.md`, then the document named in each step. `AGENT.md` applies to any new `.md` file.
 
 ## FIXED DATES
 
@@ -38,7 +41,7 @@ Agent work is not what limits these dates. The code and texts come to roughly 90
 | 0.3 | Choose host and domain | USER | Name recorded in `docs/TRD.md` |
 | 0.4 | Make one page that shows a version 16 QR code with the payload from `docs/engine-reference/test-vectors.json`, and a printable copy. Deploy it to the chosen HTTPS host as a private preview | Agent, after the USER approves the deployment | Page opens on a phone |
 | 0.4b | Approve or replace pictures A to R. CC0 pictures are in place (`docs/IMAGE_CREDITS.md`) | USER | Approved |
-| 0.5 | Scan tests S1 and S3 on two phones (`docs/TEST_PLAN.md`) | USER | Results recorded. If they fail, apply the fallback in `docs/TEST_PLAN.md` before step 2 |
+| 0.5 | Scan tests S1, S3, S6 and S9 on two phones (`docs/TEST_PLAN.md`) | USER | Results recorded. If they fail, apply the fallback in `docs/TEST_PLAN.md` |
 
 ## STEP 1: PROJECT AND ENGINE
 
@@ -52,10 +55,10 @@ Done when: the engine matches `docs/engine-reference/test-vectors.json` and test
 
 Depends on step 1.
 
-1. `src/store/` with the three separate keys, seed data of 30 made-up entries, demo reset.
+1. `src/store/` with the separate stores, seed data of 30 made-up entries, demo reset.
 2. `src/qr/encode.ts`; `/counter`; `/receipt`.
 
-Done when: flow tests 1 and 2 pass, and a phone opens a receipt from the laptop screen using the HTTPS preview. The laptop's own network address does not work (`docs/TRD.md`).
+Done when: flow tests 1 and 2 pass, and a phone opens the laptop's code using the HTTPS preview. The laptop's own network address does not work (`docs/TRD.md`).
 
 ## STEP 3: BOOKS AND AUDIT
 
@@ -63,7 +66,7 @@ Depends on step 2.
 
 1. `/books`: table, edit, delete, ATTACK.
 2. `src/qr/decode.ts` with the self-hosted decoder; camera and image input.
-3. `src/worker/audit.worker.ts`; `/audit` with every Verdict and the exact texts in `docs/PROCESS_FLOW.md`.
+3. The engine worker; `/audit` with every Verdict and the exact texts in `docs/PROCESS_FLOW.md`.
 4. Ten-receipt set and forged receipt cases.
 
 Done when: flow tests 3 to 10 pass. Flow test 10 is repeated on the deployed site in step 5.
@@ -84,7 +87,7 @@ Done when: every item in the visual checklist passes at 1440 px and 390 px.
 Depends on steps 3 and 4.
 
 1. Production build, security headers, deploy to the HTTPS host.
-2. Run flow tests and scan tests S1, S2 and S5 on the live address. S2 and S1 need the USER.
+2. Run flow tests and scan tests S1, S2, S5, S6, S9 and S10 on the live address. All except S5 need the USER.
 3. Time the demo.
 
 Done when: the MVP definition of done in `docs/MVP.md` is met.
@@ -104,11 +107,23 @@ Done when: the submission checklist in `docs/DEMO.md` is complete. Submitting an
 5. Trial with 20 people: USER.
 6. Update results, video and slides if anything changed. Submit by 9 January.
 
+## STEP 8: PHONE COPY AND MOVING CODE
+
+State: in progress. Depends on steps 1 to 4. The first three parts can run in parallel because `docs/COPY_SPEC.md` fixes their interfaces.
+
+1. Engine: packed locked log, `copy.ts`, `recordMany`, audit with Copies, limit of 120,000. Done when E1 to E26 pass.
+2. Transfer: `src/transfer/`. Done when T1 to T8 pass.
+3. Documents: every file in `docs/`, then README.
+4. Screens and storage: IndexedDB, `/counter`, `/copy`, `/audit`, `/books`, landing lines in `docs/DESIGN.md`, section 4.12. Done when flow tests 1 to 17 pass.
+5. Results filled in `docs/TEST_PLAN.md`, `docs/SECURITY.md` and README. Pending cells MUST NOT be filled without a run.
+6. Video, slides and screenshots made again from `docs/DEMO.md`.
+7. S6 to S11 on real phones: USER, after the approved deployment.
+
 ## WORKING RULES
 
 - Finish a step's check before starting a step that depends on it.
 - If a real result is worse than the planning number, report it and update the documents. Do not adjust the test.
-- Do not change the receipt format after step 2 without updating the test vectors and `docs/TRD.md`.
+- Do not change the Receipt, Copy or Frame format without updating the test vectors and `docs/TRD.md` or `docs/COPY_SPEC.md`.
 - Keep the list of deviations from the supplied CloudShader source and from the reference design in the README.
 - Commit after each step. Do not push or deploy without the user's approval.
 
@@ -120,4 +135,7 @@ Done when: the submission checklist in `docs/DEMO.md` is complete. Submitting an
 | Registration closes early | Unstop form closed on 1 January | USER contacts the organiser at once |
 | Judges mark down for no AI | Rubric mentions AI | Prepared answer in `docs/DEMO.md`; win on tests, deployment and accessibility |
 | Reference photographs cannot be used | They belong to others | Replacement images specified in `docs/DESIGN.md` |
-| Live camera fails on stage | S2 unstable | Image upload, Pocket, recording |
+| Live camera fails on stage | S2 or S9 unstable | Copy file, "Take one phone copy", recording |
+| Moving code too slow or unreadable on real phones | S6 or S9 fails | Slow speed, larger code, smaller chunks; file and share always work |
+| Flashing harms or excludes someone | Flash analysis fails | Start slower or paused; ask before showing the code to an audience |
+| Judges call it "only a backup" | Hard question | Prepared answer in `docs/DEMO.md`; show the paper Receipt finding an edit |

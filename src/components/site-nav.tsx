@@ -10,7 +10,7 @@ const at = place(0, 0);
 export const ROUTES = [
   { to: "/", label: "Home" },
   { to: "/counter", label: "Counter" },
-  { to: "/receipt", label: "Receipt" },
+  { to: "/copy", label: "My Copy" },
   { to: "/books", label: "Books" },
   { to: "/audit", label: "Audit" },
 ] as const;

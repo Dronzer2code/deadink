@@ -7,11 +7,12 @@ import { books, integer, noise, pick, random, repeat, TestBook } from "./helpers
 
 /** Receipts as tampered software would print them: blended from an altered entry. */
 async function fromAlteredLog(book: TestBook, target: number, numbers: number[]) {
-  const altered = { ...book.entries[target - 1], paise: 100 };
-  const locked = [...book.office.locked];
-  locked[target - 1] = await lockEntry(book.lockKeys[target - 1], encodeEntry(altered));
+  // Always a real change: a fixed new amount could equal the old one.
+  const altered = { ...book.entries[target - 1], paise: book.entries[target - 1].paise + 100 };
+  const locked = book.office.locked.slice();
+  locked.set(await lockEntry(book.lockKeys[target - 1], encodeEntry(altered)), (target - 1) * 40);
   const heads = [chainStart()];
-  for (const value of locked) heads.push(await chainNext(heads.at(-1)!, value));
+  for (let at = 0; at < locked.length; at += 40) heads.push(await chainNext(heads.at(-1)!, locked.subarray(at, at + 40)));
   const seed = await coefficientSeed(book.kit.bookId);
   const payloads = await Promise.all(
     numbers.map(async (n) => book.signed(book.entries[n - 1], await blendBlocks(seed, locked, n), fingerprintOf(heads[n - 1]))),

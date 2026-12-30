@@ -20,7 +20,7 @@ async function cancellingEdits(book: TestBook, auditedReceipt: number, r: () => 
   rows.forEach((row, b) =>
     bytes.forEach((byte, k) => {
       for (let j = 0; j < count; j++) {
-        const value = mul(row[j], locked[j][byte] ^ book.office.locked[j][byte]);
+        const value = mul(row[j], locked[j][byte] ^ book.office.locked[j * 40 + byte]);
         for (let bit = 0; bit < 8; bit++) {
           if ((value >> bit) & 1) matrix[(b * bytes.length + k) * 8 + bit][j >> 5] |= 1 << (j & 31);
         }

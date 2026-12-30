@@ -1,52 +1,64 @@
-import { fromBase64, toBase64 } from "@/engine/bytes.ts";
+/**
+ * One small IndexedDB table. localStorage stops at about 5 MB, and a book of
+ * 100,000 entries needs more. In private mode everything stays in memory.
+ */
+const DATABASE = "deadink";
+const TABLE = "stores";
 
-/** localStorage with bytes support, and memory as a fallback in private mode. */
-const memory = new Map<string, string>();
-let persistent: boolean | undefined;
+const memory = new Map<string, unknown>();
+let persistent = true;
+let opening: Promise<IDBDatabase | null> | undefined;
 
-export function canSave(): boolean {
-  if (persistent === undefined) {
-    try {
-      localStorage.setItem("deadink.probe", "1");
-      localStorage.removeItem("deadink.probe");
-      persistent = true;
-    } catch {
+function open(): Promise<IDBDatabase | null> {
+  opening ??= new Promise((resolve) => {
+    const fail = () => {
       persistent = false;
+      resolve(null);
+    };
+    try {
+      const request = indexedDB.open(DATABASE, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore(TABLE);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = fail;
+      request.onblocked = fail;
+    } catch {
+      fail();
     }
-  }
-  return persistent;
+  });
+  return opening;
 }
 
-const encode = (_key: string, value: unknown) =>
-  value instanceof Uint8Array ? { $bytes: toBase64(value) } : value;
+/** False once saving has failed: a reload will then lose the demo. */
+export const canSave = () => persistent;
 
-const decode = (_key: string, value: unknown) =>
-  value && typeof value === "object" && "$bytes" in value ? fromBase64(value.$bytes as string) : value;
+async function run<T>(mode: IDBTransactionMode, job: (table: IDBObjectStore) => IDBRequest<T>): Promise<T | undefined> {
+  const database = await open();
+  if (!database) return undefined;
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(TABLE, mode);
+    const request = job(transaction.objectStore(TABLE));
+    transaction.oncomplete = () => resolve(request.result);
+    transaction.onerror = transaction.onabort = () => reject(transaction.error ?? new Error("Storage failed"));
+  });
+}
 
-export function load<T>(key: string): T | null {
-  const text = canSave() ? localStorage.getItem(key) : (memory.get(key) ?? null);
-  if (text === null) return null;
+export async function load<T>(key: string): Promise<T | null> {
+  if (memory.has(key)) return memory.get(key) as T;
+  return ((await run("readonly", (table) => table.get(key)).catch(() => undefined)) as T | undefined) ?? null;
+}
+
+export async function save(key: string, value: unknown): Promise<void> {
   try {
-    return JSON.parse(text, decode) as T;
+    await run("readwrite", (table) => table.put(value, key));
+    if (persistent) memory.delete(key);
+    else memory.set(key, value);
   } catch {
-    return null;
+    persistent = false;
+    memory.set(key, value);
   }
 }
 
-export function save(key: string, value: unknown): void {
-  const text = JSON.stringify(value, encode);
-  if (canSave()) {
-    try {
-      localStorage.setItem(key, text);
-      return;
-    } catch {
-      persistent = false;
-    }
-  }
-  memory.set(key, text);
-}
-
-export function erase(key: string): void {
+export async function erase(key: string): Promise<void> {
   memory.delete(key);
-  if (canSave()) localStorage.removeItem(key);
+  await run("readwrite", (table) => table.delete(key)).catch(() => undefined);
 }

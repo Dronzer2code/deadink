@@ -39,7 +39,7 @@ test("E14: the changed entry's own receipt also exposes it", async () => {
       for (const numbers of [[target], [target, 36], [target, target + 1, 36]]) {
         const unique = [...new Set(numbers)];
         const findings = changed(await book.audit(list, await book.receipts(unique)));
-        expect(findings.map((f) => [f.n, f.witnesses])).toEqual([[target, unique.length]]);
+        expect(findings.map((f) => [f.n, f.receipts, f.copies])).toEqual([[target, unique.length, 0]]);
         book.expectGenuine(findings);
       }
     }

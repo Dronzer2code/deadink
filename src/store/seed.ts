@@ -31,3 +31,13 @@ export const fiveCustomers = (now: number, entriesSoFar: number): Draft[] =>
     const at = entriesSoFar + i;
     return draft(LATER[at % LATER.length], 1101 + at, now + i);
   });
+
+/** Many made-up deposits in a row, one a minute, ending at `now`. */
+export function manyCustomers(now: number, entriesSoFar: number, amount: number): Draft[] {
+  const names = [...PEOPLE, ...LATER];
+  return Array.from({ length: amount }, (_, i) => {
+    const at = entriesSoFar + i;
+    const [label] = names[(at * 7) % names.length];
+    return draft([label, 50 * (1 + ((at * 7919) % 400))], 2001 + (at % 5000), now - (amount - 1 - i) * 60);
+  });
+}

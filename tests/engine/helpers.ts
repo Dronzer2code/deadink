@@ -1,10 +1,13 @@
 import { blendBlocks, coefficientSeed, fingerprintOf, chainNext, chainStart } from "@/engine/blend.ts";
 import { createAuditor, type AuditResult, type Auditor, type Finding } from "@/engine/audit.ts";
 import { encodeEntry, type Entry } from "@/engine/entry.ts";
-import { firstLockKey, issueReceipt, openBook, type AuditorKit, type OfficeState } from "@/engine/office.ts";
+import { firstLockKey, issueReceipt, openBook, recordMany, type AuditorKit, type OfficeState } from "@/engine/office.ts";
 import { lockEntry, nextKey } from "@/engine/lock.ts";
 import { buildReceipt } from "@/engine/receipt.ts";
 import type { Bytes } from "@/engine/bytes.ts";
+import { makeCopy } from "@/engine/copy.ts";
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { expect } from "vitest";
 
 export type Random = () => number;
@@ -59,21 +62,42 @@ export class TestBook {
     ({ office: book.office, kit: book.kit } = await openBook());
     book.seed = await coefficientSeed(book.kit.bookId);
     book.auditor = createAuditor({ ...book.kit, firstKey: await firstLockKey(book.kit) });
-    // Appends directly: building every receipt of a large book is not needed here.
+    // Appends directly, with Web Crypto: building every receipt of a large book is not needed here.
+    const log = new Uint8Array(size * 40);
     for (let n = 1; n <= size; n++) {
       const entry = { ...draft(r), n };
       const locked = await lockEntry(book.office.lockKey, encodeEntry(entry));
       book.entries.push(entry);
       book.lockKeys.push(book.office.lockKey);
       book.heads.push(await chainNext(book.heads[n - 1], locked));
-      book.office = {
-        ...book.office,
-        lockKey: await nextKey(book.office.lockKey),
-        chainHead: book.heads[n],
-        locked: [...book.office.locked, locked],
-      };
+      log.set(locked, (n - 1) * 40);
+      book.office = { ...book.office, lockKey: await nextKey(book.office.lockKey), chainHead: book.heads[n] };
     }
+    book.office = { ...book.office, locked: log };
     return book;
+  }
+
+  /** For thousands of entries. Has no lock keys, so nothing can be locked again under an old number. */
+  static async large(size: number, r: Random): Promise<TestBook> {
+    const book = await TestBook.create(0, r);
+    await book.grow(size, r);
+    return book;
+  }
+
+  /** Records entries in bulk, without receipts. */
+  async grow(count: number, r: Random) {
+    const { office, entries } = await recordMany(this.office, Array.from({ length: count }, () => draft(r)));
+    for (let at = this.office.locked.length; at < office.locked.length; at += 40) {
+      const hash = createHash("sha256").update(this.heads.at(-1)!).update(office.locked.subarray(at, at + 40));
+      this.heads.push(Uint8Array.from(hash.digest()));
+    }
+    for (const entry of entries) this.entries.push(entry);
+    this.office = office;
+  }
+
+  /** A whole-book copy, as it was when the book had `count` entries. */
+  copy(count = this.entries.length, time = 1_798_800_000): Promise<Bytes> {
+    return makeCopy({ ...this.office, locked: this.office.locked.slice(0, count * 40), chainHead: this.heads[count] }, time);
   }
 
   async issue(r: Random): Promise<Bytes> {
@@ -101,7 +125,8 @@ export class TestBook {
   signed = (entry: Entry, blocks: Uint8Array, fingerprint: Uint8Array) =>
     buildReceipt(this.office.signingKey, this.kit.bookId, encodeEntry(entry), blocks, fingerprint);
 
-  audit = (books: Entry[], payloads: Uint8Array[]): Promise<AuditResult> => this.auditor.audit(books, payloads);
+  audit = (books: Entry[], receipts: Uint8Array[], copies: Uint8Array[] = []): Promise<AuditResult> =>
+    this.auditor.audit(books, { receipts, copies });
 
   edited(r: Random, numbers: number[]): Entry[] {
     const change = new Set(numbers);
@@ -115,7 +140,10 @@ export class TestBook {
 
   /** Restored values must be exact. One wrong value is a release blocker. */
   expectGenuine(findings: Finding[]) {
-    for (const finding of findings) expect(finding.original).toEqual(this.entries[finding.n - 1]);
+    for (const { n, original } of findings) {
+      // The slow, readable comparison runs only when the quick one fails.
+      if (!isDeepStrictEqual(original, this.entries[n - 1])) expect(original).toEqual(this.entries[n - 1]);
+    }
   }
 }
 

@@ -130,7 +130,7 @@ type Card = {
 const CARDS: Card[] = [
   {
     title: "Your Receipt", to: "/counter", look: "royal", box: [40, 2286.7], heading: [139, 2372.9], body: [138.7, 2766.6], tab: [414, 2306.7],
-    text: ["It shows your own payment.", "Its QR code also holds six", "small blocks."], leading: "desk:leading-[22.67px]",
+    text: ["It shows your own payment.", "On paper it holds six blocks.", "A phone keeps the locked book."], leading: "desk:leading-[22.67px]",
     pictures: [{ slot: "g", box: [138.7, 2436.7, 243.3, 313.7], narrow: "h-[270px] w-[210px]" }],
   },
   {

@@ -62,7 +62,7 @@ export function AuditBand() {
             </ol>
 
             <Link to="/audit" className="abs mt-auto flex h-[54px] items-center gap-2 border border-white/26 bg-[rgb(15_13_14/0.6)] px-4 text-small desk:mt-0 desk:pr-[16px] desk:pl-[31px]" style={inPanel(726.7, 4457.3, 546.7, 54)}>
-              <span className="mr-auto">Scan or load a receipt</span>
+              <span className="mr-auto">Scan or load a receipt or copy</span>
               <span className="flex h-[21.3px] items-center gap-1 bg-[#1a1414] px-2 text-nano"><Camera strokeWidth={1.5} className="size-3" aria-hidden /> Camera</span>
               <span className="flex h-[21.3px] items-center gap-1 bg-[#1a1414] px-2 text-nano"><Upload strokeWidth={1.5} className="size-3" aria-hidden /> Load</span>
             </Link>

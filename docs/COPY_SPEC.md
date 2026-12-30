@@ -97,6 +97,7 @@ The transfer never needs a reply. Frames repeat until the phone has enough of th
 - Chunk size: 300 bytes for a Copy under 8 KB, 800 under 200 KB, otherwise 1,200. The last chunk is zero-padded.
 - `C` = number of chunks. `S` = ceil(C / 64) segments. Chunk c belongs to segment `c mod S`, at position `floor(c / S)`. Segment s has `K_s` ≤ 64 chunks.
 - Each segment has up to 256 symbols. Symbol j < K is chunk j. Symbol x ≥ K is repair data: for each byte position, the sum over j < K of `chunk_j / (x XOR j)` in GF(2^8), polynomial 0x11D (a Cauchy matrix). **Any K different symbols of a segment rebuild it.**
+- On a narrow screen the sender cuts smaller chunks, so that a module keeps at least 3 CSS px (`src/transfer/fit.ts`): about 900 bytes in a 358 px box. The chunk size is in every frame, so the receiver needs no setting.
 - Order: symbol 0 of every segment, then symbol 1 of every segment, and so on to 255, then again from 0.
 
 ### Frame
@@ -174,7 +175,7 @@ Demo aids for scale on `/counter`: "Add 10,000 entries" and "Add 100,000 entries
 
 ## STORAGE
 
-`localStorage` holds about 5 MB, which is too small. The three stores move to one IndexedDB database `deadink` with keys `office`, `pocket`, `auditor`. ATTACK still reaches only `office`. The Pocket keeps paper Receipts by entry number and the newest three Copies. If IndexedDB is unavailable the app runs in memory and says so. Old `deadink.*.v1` localStorage demo data MAY be dropped.
+`localStorage` holds about 5 MB, which is too small. The three stores move to one IndexedDB database `deadink` with keys `office`, `pocket`, `auditor`. ATTACK still reaches only `office`. The Pocket keeps paper Receipts by entry number and the newest three Copies. Two more keys sit in the same database: `my-copy`, the copy kept by the `/copy` page as a customer would, and `audit-table`, what the auditor has loaded. ATTACK and the demo reset do not touch `my-copy`. If IndexedDB is unavailable the app runs in memory and says so. Old `deadink.*.v1` localStorage demo data MAY be dropped.
 
 ## LIMITS AND PERMITTED CLAIMS
 
@@ -184,4 +185,6 @@ Demo aids for scale on `/counter`: "Add 10,000 entries" and "Add 100,000 entries
 - Every phone holds everyone's locked records. A leaked auditor's key opens all of them, and a lost auditor's key makes every Copy useless. This raises the importance of threat T11 in `docs/SECURITY.md`.
 - An office that tampers with its software can hand out altered Copies. They contradict earlier Copies and Receipts.
 - Copies in email are stored by the mail provider, locked. That is a cloud.
+- The office keeps the newest lock key so that it can go on recording. A thief who copies it can open entries recorded after the theft from any later Copy, but none from before (`docs/SECURITY.md`, T18).
+- Active US patents cover similar ground (`docs/RESEARCH.md`, section F). MUST NOT call the phone copy new, and a patent check is needed before a pilot or sale.
 - Real-phone transfer is UNTESTED.

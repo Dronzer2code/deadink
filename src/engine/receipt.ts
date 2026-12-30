@@ -22,7 +22,8 @@ export type Receipt = {
   payload: Bytes;
 };
 
-export type RejectReason = "NOT_A_RECEIPT" | "WRONG_BOOK" | "BAD_SIGNATURE" | "DUPLICATE";
+/** DAMAGED_COPY is for whole-book copies only: signed by the office, but wrong inside. */
+export type RejectReason = "NOT_A_RECEIPT" | "WRONG_BOOK" | "BAD_SIGNATURE" | "DUPLICATE" | "DAMAGED_COPY";
 
 export async function buildReceipt(
   key: KeyPair,
@@ -55,7 +56,7 @@ export async function checkReceipt(
   payload: Uint8Array,
   bookId: Uint8Array,
   officePublic: Uint8Array,
-): Promise<Receipt | Exclude<RejectReason, "DUPLICATE">> {
+): Promise<Receipt | Exclude<RejectReason, "DUPLICATE" | "DAMAGED_COPY">> {
   const receipt = readReceipt(payload);
   if (!receipt) return "NOT_A_RECEIPT";
   if (!equalBytes(receipt.bookId, bookId)) return "WRONG_BOOK";

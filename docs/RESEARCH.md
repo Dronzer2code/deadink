@@ -19,6 +19,7 @@ DeadInk: each payment receipt carries a QR code with six small blocks. Each bloc
 | Novelty wording | C |
 | Customer, audit and privacy facts | D |
 | Judge Q&A | E |
+| Phone copy: capacity, prior art, flashing | F |
 | Conflicts between the source file and the evidence | SOURCE FILE CORRECTIONS |
 
 Evidence tags:
@@ -223,7 +224,7 @@ No source was found that combines error-correcting blends of a whole register, c
 
 ### C4. Defensible novelty sentence
 
-> "Linking receipts together, error-correcting codes and paper QR backups are all established. We have not found an earlier system that puts coded pieces of a whole register onto ordinary customers' receipts, so that receipts held by strangers can show which entry was changed, restore it, and help rebuild a wiped register."
+> "Linking receipts together, error-correcting codes, paper QR backups, animated QR transfer and encrypted backups on users' devices are all established. We have not found an earlier system that puts coded pieces of a whole register onto ordinary customers' receipts, so that receipts held by strangers can show which entry was changed, restore it, and help rebuild a wiped register."
 
 Rules: MUST say "we have not found", MUST NOT say "first", "nobody" or "unique". SHOULD name linked time-stamping and Twin before a judge does.
 
@@ -354,6 +355,54 @@ Answer: detection can work on encrypted records without the key; only reading th
 
 ---
 
+## F. CARRYING A WHOLE BOOK TO A PHONE
+
+Added 30 December 2026 for the phone copy (`docs/COPY_SPEC.md`). The rest of this file is about paper Receipts.
+
+### F1. Capacity
+
+| Carrier | Capacity or speed | Source |
+|---|---|---|
+| Largest QR code, version 40, level L | 2,953 bytes, about 70 locked entries. At level M 2,331 bytes | [thonky](https://www.thonky.com/qr-code-tutorial/character-capacities) `[F]` |
+| JAB Code (colour, ISO/IEC 23634:2022) | "can encode more data than traditional black/white codes" `[R]`; eight colours triple a black-and-white JAB Code `[F]`. That order of gain cannot reach 400 KB in one small code (INFERENCE). Needs its own reader; a phone's camera app does not open it (INFERENCE) | [jabcode](https://github.com/jabcode/jabcode), [Wikipedia](https://en.wikipedia.org/wiki/JAB_Code) |
+| Optar (dense paper) | "fits 200kB on an A4 page", from a laser printer, read with a flatbed scanner. About 5,000 entries a page; not a phone, not a till receipt (INFERENCE) | [Optar](http://ronja.twibright.com/optar/) `[R]` |
+| Animated QR, TXQR, 2018 | About 13 KB in 501 ms, at 12 frames per second and 1,850 bytes per code | [author's post](https://divan.dev/posts/fountaincodes/) `[R]` |
+| Animated QR, Decimen, 2026 | Its own benchmark: 418.5 KB/s from a 49-inch desktop screen and 199.2 KB/s phone to phone, 2 to 4 codes at once. A press report gives up to 190 KB/s | [project](https://github.com/bashalarmistalt/decimen-optical-transfer) `[R]`, [Tom's Hardware, 31 July 2026](https://www.tomshardware.com/networking/streaming-qr-codes-at-60-fps-achieves-nearly-190-kb-s-data-rate-in-phone-to-phone-tests-browser-based-method-requires-no-app-no-networking-no-pairing-and-no-permissions-beyond-camera-access) `[R]` |
+| Animated QR, RaptorQR | Its own benchmark: 6.5 MB in 36 s, about 183.6 KB/s, four codes at once | [project](https://github.com/infrost/RaptorQR) `[R]` |
+| cimbar (animated colour code) | "850 kilobits/s (~106 KB/s)", files up to 33 MB after compression. Needs its own reader | [libcimbar](https://github.com/sz3/libcimbar) `[R]` |
+| DeadInk's moving code | CALCULATED 12 KB/s at 10 frames per second and 1,200 bytes. Real phones: UNTESTED | `docs/COPY_SPEC.md` |
+
+Conclusion: no single printed code that a phone can read holds 10,000 entries. A series of standard QR codes can carry them, any phone camera can open the first one as a link, and the data then lives on the phone. The projects above are faster because they show several codes at once at 30 to 60 frames per second on recent phones. MUST NOT quote their speeds as DeadInk's.
+
+### F2. Prior art: animated QR transfer is not new
+
+- TXQR (2018) and the projects in F1 send files by animated QR with fountain codes `[R]`.
+- Hardware wallets use it as a published format: Blockchain Commons' coding "allows for the receipt of an animated QR to begin at any frame" ([page](https://developer.blockchaincommons.com/animated-qrs/)) `[R]`.
+- [US 11,263,415 B2](https://patents.google.com/patent/US11263415B2/en) (Ping Identity, priority 2016, listed as active) `[R]`: a signed file is cut into segments, shown as a repeating series of visual codes and rebuilt by the receiver. Its claim 1 also requires checking a certificate fetched from public storage, which DeadInk does not do.
+- DeadInk's repair data is a standard Cauchy erasure code, not a new code.
+
+### F3. Prior art: giving customers an encrypted copy
+
+| Work | What it already does | Difference |
+|---|---|---|
+| [US 12,066,902 B2](https://patents.google.com/patent/US12066902B2/en) (Coinbase IL RD, filed 2021, granted 2024, listed as active) `[R]` | An organisation's database is encrypted and backed up on its users' devices, which cannot decrypt it. After a failure the devices send it back and a recovering server decrypts it. "a specific user's device may store backed up data of multiple users." **Closest match found** | Claim 1 sends each entity's data to that entity's own device; DeadInk gives every customer the same whole Book. The patent text has no QR code, paper, offline transfer or dishonest office (searched for these words) |
+| Bitcoin and other public ledgers | Many independent full nodes validate and relay all blocks ([bitcoin.org](https://bitcoin.org/en/full-node) `[R]`) | Networked computers, records readable by all, no single office |
+| [US 12,380,233 B2](https://patents.google.com/patent/US12380233B2/en), [US 12,407,675 B2](https://patents.google.com/patent/US12407675B2/en) (Bank of America) `[R]`, claim 1 only | Mobile devices that carry a copy of a dataset or a ledger so that work can go on without the network | Continuity of access, not customers holding the books against the office |
+
+No source was found where every ordinary customer of one office takes home the office's whole locked ledger. This was a short web search, not a professional patent search, so it MUST NOT be turned into a claim that the phone copy is new. Whether DeadInk may be sold without a licence under these patents: UNRESOLVED (question 10). The hackathon does not ask for this; a pilot or sale does.
+
+### F4. What may be claimed
+
+- MAY say: "Animated QR codes and encrypted backups on users' devices both exist. We use them so that one customer's phone can bring back a small office's whole register."
+- The novelty sentence in C4 covers the paper Receipt only.
+- MUST NOT say that the moving code, the phone copy or their combination is new, first or patented by DeadInk.
+
+### F5. Flashing
+
+WCAG 2.3.1 allows content that flashes at most three times in any second, or that stays below the general and red flash thresholds ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)) `[R]`. DeadInk plays at 5 to 15 frames per second. Whether it stays below the thresholds: UNTESTED. Rules: `docs/SECURITY.md`, "SAFETY NOTE: FLASHING".
+
+---
+
 ## SOURCE FILE CORRECTIONS
 
 | Source file statement | Problem | Use instead |
@@ -405,10 +454,10 @@ Answer: detection can work on encrypted records without the key; only reading th
 | 4 | Maximum team size, 4 or 5 | UNRESOLVED; 4 or fewer is safe | User |
 | 5 | Does the engine bind records cryptographically, beyond linear equations? | RESOLVED: tag plus Fingerprint, `docs/TRD.md` | Done |
 | 6 | Who can see the restored original value: customer or auditor only? | Source file contradicts itself. Working decision: auditor only, on the Audit screen (`docs/PRD.md`) | User may overrule |
-| 7 | Do dense QR codes scan on ordinary phones? | UNKNOWN | Test first |
+| 7 | Do dense and animated QR codes scan on ordinary phones? | UNKNOWN | Test first |
 | 8 | Status of encrypted third-party data and erasure under the DPDP Act | UNRESOLVED | Lawyer, before real data |
 | 9 | Statutory duty to issue receipts or passbooks | UNRESOLVED | Later research |
-| 10 | Freedom to operate (patents) | UNRESOLVED | Later, professional search |
+| 10 | Freedom to operate (patents), including the two active US patents in F2 and F3 | UNRESOLVED | Professional search before a pilot or sale |
 
 ## SOURCES
 

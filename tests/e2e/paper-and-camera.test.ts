@@ -1,5 +1,5 @@
 import { chromium, expect, test, type Page } from "@playwright/test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -9,7 +9,7 @@ async function issue(page: Page) {
   await page.goto("/counter");
   await page.getByLabel("Amount in rupees").fill("5000");
   await page.getByRole("button", { name: "Issue receipt" }).click();
-  const href = await page.getByRole("link", { name: "View receipt" }).getAttribute("href");
+  const href = await page.getByRole("link", { name: "Print receipt" }).getAttribute("href");
   return href!;
 }
 
@@ -44,7 +44,7 @@ test("S2, simulated: the camera reads a tilted receipt and the audit reports it"
   const video = join(folder, "receipt.y4m");
   const href = await issue(page);
   writeFileSync(video, await cameraFrame(page, href));
-  const state = await page.context().storageState();
+  const state = await page.context().storageState({ indexedDB: true });
   const browser = await chromium.launch({
     executablePath: process.env.E2E_CHROMIUM,
     args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`],
@@ -59,6 +59,59 @@ test("S2, simulated: the camera reads a tilted receipt and the audit reports it"
     await expect(audit.getByRole("button", { name: "Remove receipt 31" })).toHaveCount(1);
     await audit.getByRole("button", { name: "Stop the camera" }).click();
     await expect(audit.getByRole("button", { name: "Start the camera" })).toBeVisible();
+  } finally {
+    await browser.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+/** The saved GIF as camera frames: dimmed, slightly tilted, five pictures a second. */
+async function filmOfGif(page: Page, gif: Buffer): Promise<Buffer> {
+  const pictures = await page.evaluate(async (source) => {
+    const data = Uint8Array.from(atob(source), (char) => char.charCodeAt(0));
+    const decoder = new ImageDecoder({ data, type: "image/gif" });
+    await decoder.tracks.ready;
+    const total = Math.min(10, decoder.tracks.selectedTrack!.frameCount);
+    const out: string[] = [];
+    for (let i = 0; i < total; i++) {
+      const { image } = await decoder.decode({ frameIndex: i });
+      const canvas = new OffscreenCanvas(1280, 720);
+      const context = canvas.getContext("2d")!;
+      context.fillStyle = "#6b6257";
+      context.fillRect(0, 0, 1280, 720);
+      context.translate(640, 360);
+      context.rotate(0.05);
+      context.filter = "blur(0.6px) brightness(0.85)";
+      context.drawImage(image, -320, -320, 640, 640);
+      const pixels = context.getImageData(0, 0, 1280, 720).data;
+      let text = "";
+      for (let k = 0; k < pixels.length; k += 4) text += String.fromCharCode(Math.round(0.299 * pixels[k] + 0.587 * pixels[k + 1] + 0.114 * pixels[k + 2]));
+      out.push(btoa(text));
+      image.close();
+    }
+    return out;
+  }, gif.toString("base64"));
+  const grey = Buffer.alloc((1280 * 720) / 2, 128);
+  return Buffer.concat([Buffer.from("YUV4MPEG2 W1280 H720 F5:1 Ip A1:1 C420jpeg\n"), ...pictures.flatMap((luma) => [Buffer.from("FRAME\n"), Buffer.from(luma, "base64"), grey])]);
+}
+
+test("a simulated phone films the moving code and keeps the whole book", async ({ page, baseURL }) => {
+  test.setTimeout(60_000);
+  const folder = mkdtempSync(join(tmpdir(), "deadink-camera-"));
+  const video = join(folder, "moving.y4m");
+  await issue(page);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save GIF" }).click()]);
+  writeFileSync(video, await filmOfGif(page, readFileSync(await download.path())));
+  const browser = await chromium.launch({
+    executablePath: process.env.E2E_CHROMIUM,
+    args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${video}`],
+  });
+  try {
+    // A fresh context: this is somebody else's phone, with nothing of the office on it.
+    const phone = await (await browser.newContext({ baseURL, permissions: ["camera"], viewport: { width: 390, height: 844 } })).newPage();
+    await phone.goto("/copy");
+    await phone.getByRole("button", { name: "Start the camera" }).click();
+    await expect(phone.getByRole("heading", { name: "31 entries saved. They are locked." })).toBeVisible({ timeout: 20_000 });
   } finally {
     await browser.close();
     rmSync(folder, { recursive: true, force: true });
@@ -88,7 +141,7 @@ test("the differences print on their own sheet", async ({ page }) => {
   await page.goto("/books");
   await page.getByRole("button", { name: "Delete entry 17" }).click();
   await page.goto("/audit");
-  await page.getByRole("button", { name: "Take one from the Pocket" }).click();
+  await page.getByRole("button", { name: "Take one paper receipt" }).click();
   await expect(page.getByRole("button", { name: "Print differences" })).toBeVisible();
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("heading", { name: "DeadInk audit: differences found" })).toBeVisible();

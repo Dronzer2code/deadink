@@ -4,8 +4,12 @@ import { resetDemo, startDemo, useDemo, type Demo } from "@/store/demo";
 import { ArrowButton } from "./arrow-button";
 import { SiteNav } from "./site-nav";
 
-/** Header, title row and footnote shared by the four app routes. */
-export function AppShell({ title, intro, reset, children }: { title: string; intro?: string; reset?: boolean; children: ReactNode }) {
+const DEMO_NOTE = "Simulated records. In this demo the auditor kit is kept in this browser.";
+
+/** Header, title row and footnote shared by the app routes. */
+export function AppShell({ title, intro, reset, note = DEMO_NOTE, children }: {
+  title: string; intro?: string; reset?: boolean; note?: string; children: ReactNode;
+}) {
   useEffect(() => {
     document.title = `${title} | DeadInk`;
     return () => void (document.title = "DeadInk");
@@ -24,7 +28,7 @@ export function AppShell({ title, intro, reset, children }: { title: string; int
         {children}
       </main>
       <p className="no-print mx-auto w-full max-w-[1440px] px-4 pb-6 text-small text-muted md:px-6 lg:px-8 desk:px-10">
-        Simulated records. In this demo the auditor kit is kept in this browser.
+        {note}
         {!canSave() && " This browser is not saving data. A reload will lose the demo."}
       </p>
     </div>

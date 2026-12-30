@@ -8,13 +8,13 @@ test("after one visit, the app opens and audits with no network at all", async (
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.goto("/audit");
-  await page.getByRole("button", { name: "Take one from the Pocket" }).click();
+  await page.getByRole("button", { name: "Take one phone copy" }).click();
   await expect(page.getByRole("region", { name: "Result" })).toContainText("The books balance. 30 entries checked.");
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Delete one here. It comes back.");
 });
 
-for (const path of ["/", "/counter", "/receipt", "/books", "/audit"]) {
+for (const path of ["/", "/counter", "/copy", "/receipt", "/books", "/audit"]) {
   test(`${path} has no serious accessibility faults and no sideways scroll`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

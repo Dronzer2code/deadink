@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import vectors from "../../docs/engine-reference/test-vectors.json";
 import { blendBlocks, chainNext, chainStart, coefficientRow, coefficientSeed, fingerprintOf } from "@/engine/blend.ts";
-import { fromBase32, fromBase64, toBase32, type Bytes } from "@/engine/bytes.ts";
+import { concat, fromBase32, fromBase64, toBase32, type Bytes } from "@/engine/bytes.ts";
 import { decodeEntry, encodeEntry, fitLabel, MAX_PAISE } from "@/engine/entry.ts";
 import { inverse, mul } from "@/engine/gf256.ts";
 import { deriveFirstLockKey, newExchangeKey } from "@/engine/keys.ts";
@@ -30,7 +30,7 @@ describe("fixed test vectors", () => {
     expect(hex(locked[2])).toBe(expected.locked3);
     const seed = await coefficientSeed(bookId);
     expect(hex(await coefficientRow(seed, 8, 0))).toBe(expected.coefficientsReceipt8Block0);
-    const blocks = await blendBlocks(seed, locked, 8);
+    const blocks = await blendBlocks(seed, concat(...locked), 8);
     expect(hex(blocks.slice(0, 40))).toBe(expected.receipt8Block0);
     expect(hex(fingerprintOf(head))).toBe(expected.receipt8Fingerprint);
     const pair = { secret: unhex(vectors.ed25519Seed), public: fromBase64(vectors.ed25519PublicKey) };
@@ -56,6 +56,7 @@ describe("entries", () => {
       { n: 1, time: 0, member: 1, type: 1, paise: 1, label: "" },
       { n: 1500, time: 4_000_000_000, member: 4_294_967_295, type: 2, paise: MAX_PAISE, label: "सीता" },
       { n: 7, time: 1, member: 2, type: 1, paise: 2 ** 47 + 5, label: "exactly 13 by" },
+      { n: 120_000, time: 1, member: 2, type: 1, paise: 5, label: "\ufeffmarked" },
     ]) expect(decodeEntry(encodeEntry(entry))).toEqual(entry);
   });
   test("labels are cut on a character boundary", () => {
@@ -109,8 +110,11 @@ describe("receipts", () => {
     huge[5] = 255;
     expect(readReceipt(huge)).toBeNull();
     const twice = await book.audit(book.entries, [good, good, altered]);
-    expect(twice.accepted).toEqual([5]);
-    expect(twice.rejected).toEqual([{ index: 1, reason: "DUPLICATE" }, { index: 2, reason: "BAD_SIGNATURE" }]);
+    expect(twice.accepted).toEqual({ receipts: [5], copies: [] });
+    expect(twice.rejected).toEqual([
+      { kind: "receipt", index: 1, reason: "DUPLICATE" },
+      { kind: "receipt", index: 2, reason: "BAD_SIGNATURE" },
+    ]);
     expect((await book.audit(book.entries, [altered])).verdict).toBeNull();
   });
   test("receipts issued one by one equal receipts rebuilt from the log", async () => {

@@ -16,9 +16,8 @@ async function depositFiveThousand(page: Page) {
 }
 async function demoBook(page: Page) {
   await depositFiveThousand(page);
-  await expect(page.getByText("Not protected yet.")).toBeVisible();
   await button(page, "Add five customers").click();
-  await expect(page.getByText("Carried by 5 later receipts.")).toBeVisible();
+  await expect(page.getByText("The book has 36 entries.")).toBeVisible();
 }
 async function editTo500(page: Page) {
   await page.goto("/books");
@@ -35,7 +34,7 @@ async function attack(page: Page) {
   await button(page, "Wipe everything").click();
   await expect(page.getByRole("heading", { name: "0 entries left." })).toBeVisible();
 }
-const takeOne = (page: Page) => button(page, "Take one from the Pocket").click();
+const takeOne = (page: Page) => button(page, "Take one paper receipt").click();
 
 test.beforeEach(async ({ page }) => {
   const problems: string[] = [];
@@ -53,7 +52,7 @@ test("1 to 3: deposit, five customers, a secret edit, and one stranger's receipt
   await demoBook(page);
   await editTo500(page);
   await page.goto("/audit");
-  await expect(result(page)).toContainText("Scan one receipt to start.");
+  await expect(result(page)).toContainText("Scan a copy or a receipt.");
   await takeOne(page);
   await expect(result(page).getByRole("heading")).toHaveText("Entry 31 was changed.Original: ₹5,000.");
   await expect(result(page)).toContainText("Member 2026. The books now say ₹500.");
@@ -108,13 +107,13 @@ test("6: forged receipts are refused and nothing is restored", async ({ page }) 
   await expect(result(page)).toContainText("Refused. The office did not sign this receipt.");
   await expect(result(page)).toContainText("The books balance.");
   await button(page, "Signed, but false").click();
-  await expect(result(page).getByRole("alert")).toHaveText("These receipts contradict each other. Refused.");
+  await expect(result(page).getByRole("alert")).toHaveText("These contradict each other. Refused.");
   await expect(button(page, /Restore|Put the register/)).toHaveCount(0);
-  await button(page, "Clear receipts").first().click();
+  await button(page, "Clear all").first().click();
   await attack(page);
   await page.goto("/audit");
   await button(page, "Signed, but false").click();
-  await expect(result(page)).toContainText("These receipts contradict each other. Refused.");
+  await expect(result(page)).toContainText("These contradict each other. Refused.");
 });
 
 test("7: without a camera, a saved receipt image completes the audit", async ({ page }) => {
@@ -122,7 +121,7 @@ test("7: without a camera, a saved receipt image completes the audit", async ({ 
     navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("no", "NotAllowedError"));
   });
   await demoBook(page);
-  const [receipt] = await Promise.all([page.waitForEvent("popup"), page.getByRole("link", { name: "View receipt" }).click()]);
+  const [receipt] = await Promise.all([page.waitForEvent("popup"), page.getByRole("link", { name: "Print receipt" }).click()]);
   await expect(receipt.getByRole("heading", { name: "Receipt 31" })).toBeVisible();
   const [saved] = await Promise.all([receipt.waitForEvent("download"), button(receipt, "Save image").click()]);
   const picture = await saved.path();
@@ -132,14 +131,14 @@ test("7: without a camera, a saved receipt image completes the audit", async ({ 
   await page.goto("/audit");
   await button(page, "Start the camera").click();
   await expect(result(page)).toContainText("The camera is blocked.");
-  const input = page.getByLabel("Receipt images");
+  const input = page.getByLabel("Receipt images or copy files");
   await input.setInputFiles({ name: "saved.png", mimeType: "image/png", buffer: (await import("node:fs")).readFileSync(picture) });
   await expect(result(page).getByRole("heading")).toHaveText("Entry 31 was changed.Original: ₹5,000.");
-  await button(page, "Clear receipts").click();
+  await button(page, "Clear all").first().click();
   await input.setInputFiles({ name: "screenshot.png", mimeType: "image/png", buffer: shot });
   await expect(result(page).getByRole("heading")).toHaveText("Entry 31 was changed.Original: ₹5,000.");
   await input.setInputFiles({ name: "blank.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'/>") });
-  await expect(result(page)).toContainText("No receipt found in this picture.");
+  await expect(result(page)).toContainText("Nothing was found in this file.");
 });
 
 test("8: a reload keeps the state, and a reset starts over", async ({ page }) => {
@@ -154,7 +153,7 @@ test("8: a reload keeps the state, and a reset starts over", async ({ page }) =>
   await expect(result(page)).toContainText("Entry 31 was changed.");
   await button(page, "Start again").click();
   await page.getByRole("dialog").getByRole("button", { name: "Start again" }).click();
-  await expect(result(page)).toContainText("Scan one receipt to start.");
+  await expect(result(page)).toContainText("Scan a copy or a receipt.");
   await page.goto("/books");
   await expect(page.getByText("30 entries", { exact: true })).toBeVisible();
 });
@@ -171,7 +170,7 @@ test("9: the whole demo runs with the network off after the first load", async (
   await page.getByLabel("Amount in rupees").fill("5000");
   await button(page, "Issue receipt").click();
   await button(page, "Add five customers").click();
-  await expect(page.getByText("Carried by 5 later receipts.")).toBeVisible();
+  await expect(page.getByText("The book has 36 entries.")).toBeVisible();
   await go("Books");
   await button(page, "Delete entry 31").click();
   await go("Audit");

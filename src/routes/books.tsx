@@ -1,9 +1,9 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { AppShell, Confirm, StartAgain, WithDemo, type ConfirmHandle } from "@/components/app-shell";
 import { ArrowButton, ArrowLink } from "@/components/arrow-button";
 import { MAX_PAISE, type Entry } from "@/engine/entry";
-import { count, day, rupees } from "@/lib/format";
+import { count, day, number, rupees } from "@/lib/format";
 import { useMedia } from "@/lib/use-media";
 import { attack, deleteEntry, editAmount, type Demo } from "@/store/demo";
 
@@ -22,9 +22,9 @@ function Attacked() {
   return (
     <section className="night on-dark px-6 py-16 text-white lg:px-14 lg:py-24">
       <h2 className="text-[40px] leading-[44px] lg:text-h2 lg:leading-[73.33px]">0 entries left.</h2>
-      <p className="mt-4 text-body text-on-night">Receipts and the auditor kit are kept elsewhere.</p>
+      <p className="mt-4 text-body text-on-night">Phone copies, paper receipts and the auditor kit are kept elsewhere.</p>
       <div className="mt-10 flex flex-col gap-3 md:flex-row">
-        <ArrowLink to="/audit" variant="white">Rebuild from receipts</ArrowLink>
+        <ArrowLink to="/audit" variant="white">Bring it back</ArrowLink>
         <StartAgain look="ghost" />
       </div>
     </section>
@@ -40,7 +40,7 @@ function Ledger({ demo }: { demo: Demo }) {
   const confirmAttack = useRef<ConfirmHandle>(null);
   const wide = useMedia("(width >= 768px)");
 
-  const newestFirst = [...books].reverse();
+  const newestFirst = useMemo(() => books.toReversed(), [books]);
   const pages = Math.max(1, Math.ceil(books.length / PAGE));
   const shown = newestFirst.slice(Math.min(page, pages - 1) * PAGE).slice(0, PAGE);
 
@@ -100,7 +100,7 @@ function Ledger({ demo }: { demo: Demo }) {
       {pages > 1 && (
         <nav aria-label="Pages" className="mt-4 flex items-center gap-4 text-ui">
           <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)} className="h-11 underline underline-offset-4 disabled:opacity-40">Newer</button>
-          <span>Page {page + 1} of {pages}</span>
+          <span>Page {number(page + 1)} of {number(pages)}</span>
           <button type="button" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} className="h-11 underline underline-offset-4 disabled:opacity-40">Older</button>
         </nav>
       )}
@@ -108,7 +108,7 @@ function Ledger({ demo }: { demo: Demo }) {
 
       <Confirm
         ref={confirmAttack} title="Wipe the office database?" action="Wipe everything" danger onConfirm={wipe}
-        text={`This erases all ${count(books.length, "simulated entry", "simulated entries")}. Receipts and the auditor kit are kept elsewhere and are not touched.`}
+        text={`This erases all ${count(books.length, "simulated entry", "simulated entries")}. Phone copies, paper receipts and the auditor kit are kept elsewhere and are not touched.`}
       />
     </div>
   );

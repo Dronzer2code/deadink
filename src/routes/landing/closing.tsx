@@ -75,7 +75,7 @@ export function NightCall() {
             </h2>
           </Reveal>
           <p className="abs mx-auto mt-5 max-w-[421px] text-body text-on-night desk:mt-0 desk:max-w-none" style={at(420, 6959.5, 600)}>
-            <Lines text={["Press ATTACK, then collect ten receipts we tested beforehand.", "Every name and amount is made up."]} />
+            <Lines text={["Press ATTACK, then load a phone copy saved before it.", "Every name and amount is made up."]} />
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4 desk:contents">
             <span className="abs" style={at(557.3, 7041.3)}><ArrowLink to="/counter" variant="ghost" size="page" className="h-[41.3px]">Start Here</ArrowLink></span>
@@ -88,7 +88,7 @@ export function NightCall() {
 }
 
 const COLUMNS = [
-  { head: "PRODUCT", x: 821.3, links: [["Counter", "/counter"], ["Receipt", "/receipt"], ["Books", "/books"], ["Audit", "/audit"]] },
+  { head: "PRODUCT", x: 821.3, links: [["Counter", "/counter"], ["My Copy", "/copy"], ["Books", "/books"], ["Audit", "/audit"]] },
   { head: "LEARN", x: 1063, links: [["How it works", "/#how"], ["Test results", "/#results"], ["Hard questions", "/#questions"], ["Who it is for", "/#places"]] },
   { head: "NOTES", x: 1304, links: [["Simulated data"], ["No customers"], ["Works offline"], ["No server"], ["No AI"]] },
 ];

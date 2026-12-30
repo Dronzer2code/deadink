@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { place } from "./place";
 
 const points = recovery.points;
-export const pointAt = (share: number) => points.find((point) => point.share === share)!;
+const pointAt = (share: number) => points.find((point) => point.share === share)!;
 
 const TESTS = [
   { label: "1 edited", runs: 600 }, { label: "5 gone", runs: 150 }, { label: "20 gone", runs: 150 },
@@ -89,8 +89,8 @@ export function Results() {
           <Reveal rise={false} className={cn(white, "h-[398.7px] md:col-span-2 lg:col-span-4")} style={at(135.3, 5040, 773.3, 398.7)}>
             <h3 className="absolute top-[27px] left-[26.7px] text-ui leading-5 text-ink">Rebuild After A Full Wipe</h3>
             <p className="absolute top-[54px] left-[26.7px] max-w-[60%] text-caption text-muted">
-              <span className="hidden md:inline">Share of the register restored, by share of receipts collected</span>
-              <span className="md:hidden">% restored, by % of receipts</span>
+              <span className="hidden md:inline">Share of the register restored, by share of paper receipts collected</span>
+              <span className="md:hidden">% restored, by % of paper receipts</span>
             </p>
             <span className="absolute top-[26.7px] right-[26.7px] grid h-6 w-[100px] place-items-center rounded-[6px] bg-pill text-micro font-semibold text-success">Simulated</span>
             <RebuildChart />
@@ -101,7 +101,7 @@ export function Results() {
           </Reveal>
 
           <Reveal rise={false} className={cn(white, "h-[173.3px] lg:col-span-2")} style={at(924, 5040, 380, 173.3)}>
-            <h3 className="absolute top-[24.4px] left-[22.7px] text-small text-ink">Receipts Needed After A Full Wipe</h3>
+            <h3 className="absolute top-[24.4px] left-[22.7px] text-small text-ink">Paper Receipts Needed After A Full Wipe</h3>
             <p className="absolute top-[49px] left-[22.7px] text-micro text-muted">Simulated. Below 30%, don't promise recovery</p>
             <p className="absolute top-[66px] left-[22.7px] text-[40px] leading-[52px] text-royal">30%</p>
             <p className="absolute top-[86px] right-[24px] text-micro text-muted">20% rebuilt only {pointAt(20).worst}% in one run</p>

@@ -41,7 +41,7 @@ async function measure(share: number, runs: number) {
     const { receipts, auditor } = books[run % BOOKS];
     const chosen = receipts.map((payload) => ({ payload, order: Math.random() }))
       .sort((a, b) => a.order - b.order).slice(0, (ENTRIES * share) / 100).map(({ payload }) => payload);
-    const { verdict } = await auditor.audit([], chosen);
+    const { verdict } = await auditor.audit([], { receipts: chosen, copies: [] });
     if (verdict && verdict.code !== "REBUILT") throw new Error(`Unexpected verdict ${verdict.code}`);
     restored.push(verdict ? (100 * verdict.recovered) / ENTRIES : 0);
   }

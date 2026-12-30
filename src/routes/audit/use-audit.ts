@@ -1,124 +1,125 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Verdict } from "@/engine/audit";
-import { fromBase64, toBase64 } from "@/engine/bytes";
-import type { RejectReason } from "@/engine/receipt";
-import { readReceipt } from "@/engine/receipt";
+import { toBase64 } from "@/engine/bytes";
+import { readCopyInfo } from "@/engine/copy";
+import { readReceipt, type RejectReason } from "@/engine/receipt";
 import type { Demo } from "@/store/demo";
-import { requestAudit } from "@/worker/client";
+import { load, save } from "@/store/storage";
+import { ask } from "@/worker/client";
 
-const SESSION = "deadink.audit.v1";
+/** Survives a reload. Kept outside the three demo stores. */
+const KEY = "audit-table";
+const SIGNATURE_BYTES = 64;
 
-export type Loaded = { id: string; n: number; payload: Uint8Array };
+export type Kind = "receipt" | "copy";
+/** `n`: a receipt's own number, or how many entries a copy holds. */
+export type Loaded = { id: string; kind: Kind; n: number; bytes: Uint8Array };
+export type Rejected = { kind: Kind; reason: RejectReason };
 export type AuditState = {
   loaded: Loaded[];
   verdict: Verdict | null;
   progress: { done: number; total: number } | null;
-  /** The newest rejected receipt, if any. The last verdict stays on screen. */
-  rejected: RejectReason | null;
+  /** The newest rejected item, if any. The last verdict stays on screen. */
+  rejected: Rejected | null;
   failed: boolean;
 };
 
-const toLoaded = (payload: Uint8Array): Loaded | null => {
-  const receipt = readReceipt(payload);
-  return receipt && { id: toBase64(payload), n: receipt.entry.n, payload };
-};
+/** The signature is unique to the content, and short enough to compare. */
+const idOf = (kind: Kind, bytes: Uint8Array) => `${kind} ${toBase64(bytes.subarray(-SIGNATURE_BYTES))}`;
 
-/** Loaded receipts survive a reload, but belong to one book only. */
-function restoreSession(book: string): Loaded[] {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(SESSION) ?? "null") as { book: string; ids: string[] } | null;
-    return saved?.book === book ? saved.ids.map((id) => toLoaded(fromBase64(id))).filter((item) => item !== null) : [];
-  } catch {
-    return [];
-  }
+function describe(kind: Kind, bytes: Uint8Array): Loaded | null {
+  const n = kind === "receipt" ? readReceipt(bytes)?.entry.n : readCopyInfo(bytes)?.count;
+  return n ? { id: idOf(kind, bytes), kind, n, bytes } : null;
 }
 
-function saveSession(book: string, loaded: Loaded[]) {
-  try {
-    sessionStorage.setItem(SESSION, JSON.stringify({ book, ids: loaded.map(({ id }) => id) }));
-  } catch {
-    // Private mode: the receipts simply do not survive a reload.
-  }
-}
+const EMPTY: AuditState = { loaded: [], verdict: null, progress: null, rejected: null, failed: false };
 
-/** Keeps the worker, the loaded receipts and the newest verdict together. */
+/** Keeps the loaded receipts and copies and the newest verdict together. */
 export function useAudit(demo: Demo) {
   const book = toBase64(demo.kit.officePublic);
   const books = demo.office?.books;
-  const [state, setState] = useState<AuditState>(() => ({
-    loaded: restoreSession(book), verdict: null, progress: null, rejected: null, failed: false,
-  }));
+  const [state, setState] = useState<AuditState>(EMPTY);
 
   const lastRun = useRef(0);
-  const loaded = useRef(state.loaded);
+  const loaded = useRef<Loaded[]>([]);
   const latest = useRef({ kit: demo.kit, books: books ?? [], book });
   latest.current = { kit: demo.kit, books: books ?? [], book };
 
-  /** Audits `list`. Rejected receipts are dropped. Only the newest run is shown. */
-  const run = useCallback((list: Loaded[]): Promise<Verdict | null> => {
+  /** Audits `list`. Rejected items are dropped. Only the newest run is shown. */
+  const run = useCallback(async (list: Loaded[]): Promise<Verdict | null> => {
     const id = ++lastRun.current;
+    const current = () => id === lastRun.current;
     loaded.current = list;
     const { kit, books: entries, book: owner } = latest.current;
     if (list.length === 0) {
-      saveSession(owner, []);
-      setState({ loaded: [], verdict: null, progress: null, rejected: null, failed: false });
-      return Promise.resolve(null);
+      void save(KEY, { book: owner, loaded: [] });
+      setState(EMPTY);
+      return null;
     }
-    return new Promise((resolve) => {
-      const request = { kit, books: entries, payloads: list.map(({ payload }) => payload) };
-      requestAudit(request, (reply) => {
-        const current = id === lastRun.current;
-        if (reply.type === "progress") {
-          if (current) setState((old) => ({ ...old, progress: { done: reply.done, total: reply.total } }));
-          return;
-        }
-        if (reply.type === "failed") {
-          if (current) setState((old) => ({ ...old, progress: null, failed: true }));
-          return resolve(null);
-        }
-        const { verdict, rejected } = reply.result;
-        const bad = new Set(rejected.map(({ index }) => index));
-        const kept = list.filter((_, index) => !bad.has(index));
-        if (current) {
-          loaded.current = kept;
-          saveSession(owner, kept);
-          setState((old) => ({
-            loaded: kept,
-            verdict: kept.length ? verdict : old.verdict,
-            progress: null,
-            rejected: rejected.at(-1)?.reason ?? null,
-            failed: false,
-          }));
-        }
-        resolve(verdict);
-      });
-    });
+    const byKind = { receipt: list.filter(({ kind }) => kind === "receipt"), copy: list.filter(({ kind }) => kind === "copy") };
+    try {
+      const { verdict, rejected } = await ask(
+        "audit",
+        { kit, books: entries, evidence: { receipts: byKind.receipt.map(({ bytes }) => bytes), copies: byKind.copy.map(({ bytes }) => bytes) } },
+        (done, total) => current() && setState((old) => ({ ...old, progress: { done, total } })),
+      );
+      // The same item twice shares one id, so drop by position, not by id.
+      const bad = new Set(rejected.map(({ kind, index }) => byKind[kind][index]));
+      const kept = list.filter((item) => !bad.has(item));
+      if (current()) {
+        loaded.current = kept;
+        void save(KEY, { book: owner, loaded: kept });
+        setState((old) => ({
+          loaded: kept,
+          verdict: kept.length ? verdict : old.verdict,
+          progress: null,
+          rejected: rejected.at(-1) ?? null,
+          failed: false,
+        }));
+      }
+      return verdict;
+    } catch {
+      if (current()) setState((old) => ({ ...old, progress: null, failed: true }));
+      return null;
+    }
   }, []);
 
-  // A changed book, a restore or a reset means a new check of what is loaded.
-  const previousBook = useRef(book);
+  // On arrival, bring back what was loaded before a reload. A reset starts a new
+  // book, and nothing from the old one belongs to it.
+  const shownBook = useRef(book);
   useEffect(() => {
-    const sameBook = previousBook.current === book;
-    previousBook.current = book;
-    void run(sameBook ? loaded.current : []);
-  }, [book, books, run]);
+    if (shownBook.current !== book) {
+      shownBook.current = book;
+      void run([]);
+      return;
+    }
+    let gone = false;
+    void load<{ book: string; loaded: Loaded[] }>(KEY).then((saved) => {
+      if (!gone && saved?.book === book && saved.loaded.length && loaded.current.length === 0) void run(saved.loaded);
+    });
+    return () => void (gone = true);
+  }, [book, run]);
+
+  // An edit, a restore or an attack changes the books, so check them again.
+  useEffect(() => {
+    if (loaded.current.length) void run(loaded.current);
+  }, [books, run]);
 
   const add = useCallback(
-    (payloads: Uint8Array[]): Promise<Verdict | null> => {
-      const next = payloads.map(toLoaded);
-      const usable = next.filter((item) => item !== null);
+    (items: { kind: Kind; bytes: Uint8Array }[]): Promise<Verdict | null> => {
+      const usable = items.map(({ kind, bytes }) => describe(kind, bytes)).filter((item) => item !== null);
       if (usable.length === 0) {
-        setState((old) => ({ ...old, rejected: "NOT_A_RECEIPT" }));
+        setState((old) => ({ ...old, rejected: { kind: items[0]?.kind ?? "receipt", reason: "NOT_A_RECEIPT" } }));
         return Promise.resolve(null);
       }
       return run([...loaded.current, ...usable]);
     },
     [run],
   );
-  const reject = useCallback((reason: RejectReason) => setState((old) => ({ ...old, rejected: reason })), []);
+  const reject = useCallback((kind: Kind, reason: RejectReason) => setState((old) => ({ ...old, rejected: { kind, reason } })), []);
   const remove = useCallback((id: string) => run(loaded.current.filter((item) => item.id !== id)), [run]);
   const clear = useCallback(() => run([]), [run]);
-  const has = useCallback((payload: Uint8Array) => loaded.current.some(({ id }) => id === toBase64(payload)), []);
+  const has = useCallback((kind: Kind, bytes: Uint8Array) => loaded.current.some(({ id }) => id === idOf(kind, bytes)), []);
 
   return { ...state, add, reject, remove, clear, has };
 }

@@ -10,7 +10,7 @@ export async function oneEdit(name: string, runs: number) {
     const n = integer(r, 2, 400);
     const target = integer(r, 1, n - 1);
     const findings = changed(await book.audit(book.edited(r, [target]), [await book.receipt(n)]));
-    expect(findings.map((f) => [f.n, f.kind, f.witnesses])).toEqual([[target, "edited", 1]]);
+    expect(findings.map((f) => [f.n, f.kind, f.receipts, f.copies])).toEqual([[target, "edited", 1, 0]]);
     book.expectGenuine(findings);
   });
 }

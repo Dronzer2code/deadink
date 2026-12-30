@@ -2,7 +2,7 @@ import { fromUtf8, utf8, type Bytes } from "./bytes.ts";
 
 export const ENTRY_BYTES = 32;
 export const LABEL_BYTES = 13;
-export const MAX_ENTRIES = 1500;
+export const MAX_ENTRIES = 120_000;
 /** ₹1,00,00,000 in paise. */
 export const MAX_PAISE = 1_00_00_000 * 100;
 
@@ -21,6 +21,7 @@ export type Entry = {
 
 /** Cuts a label to 13 bytes without splitting a character. */
 export function fitLabel(label: string): string {
+  if (/^[\x01-\x7f]*$/.test(label)) return label.slice(0, LABEL_BYTES);
   let out = "";
   let used = 0;
   for (const char of label.replace(/\0/g, "")) {

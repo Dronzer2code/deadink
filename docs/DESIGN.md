@@ -2,18 +2,18 @@
 
 ## PURPOSE
 
-This file tells a build agent exactly how DeadInk must look and behave on screen. It covers five routes: `/`, `/counter`, `/receipt`, `/books`, `/audit`.
+This file tells a build agent exactly how DeadInk must look and behave on screen. It covers six routes: `/`, `/counter`, `/copy`, `/receipt`, `/books`, `/audit`.
 
 - `/` MUST reproduce the reference image, changing only words, images and data.
-- The other four routes are not in the reference. They are derived here from the same tokens and components.
+- The other five routes are not in the reference. They are derived here from the same tokens and components.
 
 ## CONTEXT
 
-- DeadInk (called "EverySlip" in the source file) is a hackathon web app. Each receipt's QR code holds six small blocks. Each block is a blend of the locked records before it. Putting the office's records into one receipt's equations shows which entry changed and what it used to say.
-- Product facts come only from `D:\Web\deadink\FINAL_VERDICT_CYBER.md`, section "1. EverySlip".
+- DeadInk (called "EverySlip" in the source file) is a hackathon web app. After every deposit an Animated code carries the whole locked Book to the customer's phone; one such Copy brings back every entry it holds. A printed Receipt's still QR code holds six small blocks, each a blend of the locked records before it. Putting the office's records into one Receipt's equations shows which entry changed and what it used to say.
+- Product facts come from `docs/PRD.md` and `docs/COPY_SPEC.md`.
 - Stack assumed: Vite, React, TypeScript, Tailwind CSS v4 with `@theme` tokens. No server.
-- Related documents: `docs/PRD.md` (what and why), `docs/TRD.md` (formats, verdict codes, storage), `docs/PROCESS_FLOW.md` (flows and exact verdict wording), `docs/SECURITY.md` (claims the UI may and must not make), `docs/TEST_PLAN.md` (tests). This file owns layout, styling and landing-page text. If a verdict text here ever differs from `docs/PROCESS_FLOW.md`, that file wins.
-- Terms: Entry, Books, Block, Receipt, Pocket, Auditor kit and Audit mean what `docs/TRD.md` says.
+- Related documents: `docs/PRD.md` (what and why), `docs/TRD.md` (formats, verdict codes, storage), `docs/COPY_SPEC.md` (Copy and Animated code), `docs/PROCESS_FLOW.md` (flows and exact verdict wording), `docs/SECURITY.md` (claims the UI may and must not make), `docs/TEST_PLAN.md` (tests). This file owns layout, styling and landing-page text. If a verdict text here ever differs from `docs/PROCESS_FLOW.md`, that file wins.
+- Terms: Entry, Books, Block, Receipt, Copy, Animated code, Pocket, Auditor kit and Audit mean what `docs/TRD.md` says. On screen: "phone copy" and "the moving code".
 
 ## INPUTS
 
@@ -169,7 +169,7 @@ The overrides give Selawik the same line-box metrics as Segoe UI. Without them e
 ```
 
 - Letter-spacing is 0 unless a token says otherwise.
-- `text-micro` and `text-nano` exist only to match the landing page. The four app routes MUST NOT use text under 13.33 px.
+- `text-micro` and `text-nano` exist only to match the landing page. The five app routes MUST NOT use text under 13.33 px.
 
 ### Shared components
 
@@ -292,7 +292,7 @@ Words in the "DeadInk" column are final. Keep the line breaks (`/`) at 1440 px. 
 | Link 2 | 549, 94.7, 52.5, 18 | 652, 46.2, 70, 24 | `ui`, white | Resources | Books (`/books`) |
 | Link 3 | 632.2, 94.7, 40.5, 18 | 763, 46.2, 54, 24 | `ui`, white | Contact | Audit (`/audit`) |
 | Button | 927, 88, 105, 31 | 1156, 37.3, 140, 41.3 | `ghost`, label x 1173 | Get Started | Get Started (`/counter`) |
-| Menu | 1085, 99, 10, 10 | 1366.7, 52, 13.3, 13.3 | Nine 2.7 px white dots, 5.3 px pitch | Icon | Opens a menu of all five routes |
+| Menu | 1085, 99, 10, 10 | 1366.7, 52, 13.3, 13.3 | Nine 2.7 px white dots, 5.3 px pitch | Icon | Opens a menu: Home, Counter, My Copy (`/copy`), Books, Audit |
 
 The menu's click area MUST be 44 x 44. The nav scrolls away with the page.
 
@@ -393,11 +393,11 @@ Colours: on `royal`, title white and paragraph `on-royal`. On `stone`, title `he
 
 | Card | Original title and text | DeadInk title | DeadInk text | Links to |
 |---|---|---|---|---|
-| 1 | AI Therapy. Evidence-based conversational AI / trained on CBT, mindfulness, and / positive psychology frameworks. | Your Receipt | It shows your own payment. / Its QR code also holds six / small blocks. | `/counter` |
+| 1 | AI Therapy. Evidence-based conversational AI / trained on CBT, mindfulness, and / positive psychology frameworks. | Your Receipt | It shows your own payment. / On paper it holds six blocks. / A phone keeps the locked book. | `/counter` |
 | 2 | Mood Tracking. Log and visualize emotional patterns / with beautiful charts to surface / insights about your wellbeing. | Blended Blocks | Each block blends the locked / records before yours. It does not / show anyone else's details. | `/receipt` |
 | 3 | Wellness Plans. AI-generated personal plans adapting / in real time to your progress, goals, / and daily rhythms. | One Scan | Put the office's records into the / equations on one receipt. If they don't / balance, something was changed. | `/audit` |
 | 4 | Meditation. Guided sessions with breathing exercises, / body scans, and soundscapes curated by / certified therapists. | Which Entry | It shows which entry changed and what / it used to say. A fingerprint alone / cannot give the entry back. | `/audit` |
-| 5 | Sleep Improvement. Track sleep quality, build bedtime / rituals, and receive AI-powered / recommendations for deeper rest. | Full Rebuild | Everything wiped? With 30% of receipts, / simulated tests brought back about 99% / on average, 86% in the worst run. Both figures come from `src/data/recovery.json`. | `/books` |
+| 5 | Sleep Improvement. Track sleep quality, build bedtime / rituals, and receive AI-powered / recommendations for deeper rest. | Full Rebuild | Everything wiped? One saved phone copy / brings back every entry up to its time. / With paper alone, below 30% is risky. | `/books` |
 | 6 | Daily Journaling. Structured prompts, free writing, / and sentiment analysis to build / reflective self-awareness. | Forgery Refused | A garbled false receipt, among / three, was never accepted in 300 / simulated tests. | `/audit` |
 
 ### 4.7 Audit band
@@ -418,7 +418,7 @@ Colours: on `royal`, title white and paragraph `on-royal`. On `stone`, title `he
 | Message 2, right | 864.5, 3085, 150.5, 53 | 1072.7, 4033.3, 200.7, 70.7 | Same | Honestly a bit overwhelmed. / Work stress is high | Here is mine. I paid in / after Kamala. |
 | Message 3, left | 605, 3176, 239.5, 67.5 | 726.7, 4154.7, 319.3, 90 | Same | That makes complete sense. Lets try a grounding / exercise together. can you name 3 things yours / gratful for today? (sic) | Entry 17 was changed. Original amount: ₹5,000. |
 | Message 4, right | 794.5, 3281.5, 220.5, 53 | 979.3, 4295.3, 294, 70.7 | Same | I noticed you've had a tough week. How are / you feeling right now? | The office's own screen / looked normal. |
-| Input bar | 605, 3403, 410, 40.5 | 726.7, 4457.3, 546.7, 54 | `small`, white, text x 759; 1 px border `rgb(255 255 255 / 0.26)` | Share what's on your mind | Scan or load a receipt |
+| Input bar | 605, 3403, 410, 40.5 | 726.7, 4457.3, 546.7, 54 | `small`, white, text x 759; 1 px border `rgb(255 255 255 / 0.26)` | Share what's on your mind | Scan or load a receipt or copy |
 | Input button 1 | 920, 3415.5, 40, 16 | 1146.7, 4474, 53.3, 21.3 | 9.33 px, white on `#1a1414` | Voice | Camera |
 | Input button 2 | 964, 3415.5, 38.5, 16 | 1205.3, 4474, 51.3, 21.3 | Same | Send | Load |
 
@@ -436,7 +436,7 @@ Section id: `results`. Photo: CSS 40, 4736.7, 1360, 912.7 (ref 90, 3612.5, 1020,
 | Heading | 162, 3680.3, 450, 110 | 136, 4827.1, 600, 146.7 | `h2`, white | Understand Yourself / With Beautiful Data | What Happened In / Simulated Tests |
 | Paragraph | 793.5, 3680.5, 238.5, 52.5 | 978, 4827.4, 318, 70 | `body`, white | Track patterns across mood, stress, and sleep / over time. Our AI surfaces actionable insights / so you know exactly where to focus. | Every figure here is simulated, using / made-up records of realistic size. / No customer has used DeadInk yet. |
 | Chart card | 161.5, 3840, 580, 299 | 135.3, 5040, 773.3, 398.7 | White | Weekly Mood Trend | Rebuild After A Full Wipe |
-| Meter card | 753, 3840, 285, 130 | 924, 5040, 380, 173.3 | White | Stress Score | Receipts Needed After A Full Wipe |
+| Meter card | 753, 3840, 285, 130 | 924, 5040, 380, 173.3 | White | Stress Score | Paper Receipts Needed After A Full Wipe |
 | Bar card | 753, 3982, 285, 157.3 | 924, 5229.3, 380, 209.7 | White | Journal Activity | Simulated Tests Run |
 | Tile 1 | 161.5, 4151, 211, 78.5 | 135.3, 5454.7, 281.3, 104.7 | `StatTile`, `royal` | Avg Sleep / 7.8h / +0.6h | 1 entry secretly edited among 400 / 600 of 600 / Found and restored from 1 receipt |
 | Tile 2 | 383.5, 4151, 211, 78.5 | 431.3, 5454.7, 281.3, 104.7 | `StatTile`, `stat-sky` | Meditations / 12 / This week | 5 entries deleted / 150 of 150 / All restored from 1 receipt |
@@ -446,7 +446,7 @@ Section id: `results`. Photo: CSS 40, 4736.7, 1360, 912.7 (ref 90, 3612.5, 1020,
 Tile text: label `micro` `muted` at 5475; number `card` size at 5496.6; note `nano` `muted-2` at 5527. All start 19.4 px from the tile's left edge.
 
 **Chart card**
-- Title `ui` at (162, 5067.2), subtitle `caption` `muted` at (162, 5093.9): "Share of the register restored, by share of receipts collected".
+- Title `ui` at (162, 5067.2), subtitle `caption` `muted` at (162, 5093.9): "Share of the register restored, by share of paper receipts collected". On phones: "% restored, by % of paper receipts".
 - Pill at CSS 782, 5066.7, 100, 24 (ref 646.5, 3860, 75, 18), radius 6 px, `#e9faef`, 10.67 px 600. Text: "Simulated". The original says "12% this week" with an up arrow.
 - Plot: x 198 to 877, y 5136.7 to 5305.5. Seven vertical and five horizontal dashed 1 px gridlines, about `#ececf2`. Lines 2.7 px wide. Fill under the lines fades from `rgb(85 125 243 / 0.18)` to 0.
 - Axis labels 10.67 px `#565656`. In the reference the y labels sit about 23 px below their gridlines. Align them to the gridlines.
@@ -517,7 +517,7 @@ In the HTML the question MUST come before its answer. Use CSS order to keep the 
 |---|---|---|---|---|---|
 | Panel | 90, 5066, 1020, 393.5 | 40, 6674.7, 1360, 524.7 | Image R | Flowers at night | See section 5 |
 | Heading | 360, 5154.3, 480, 110 | 400, 6792.4, 640, 146.7 | `h2`, white, centred | Your mental health / deserves daily care | Wipe the whole book. / Then bring it back. |
-| Paragraph | 442.5, 5279.6, 315.8, 35 | 510, 6959.5, 421, 46.7 | `body`, `on-night`, centred | Join 48,000+ people who've transformed their wellbeing / with Tranquil. Start free today no credit card required. | Press ATTACK, then collect ten receipts we tested beforehand. / Every name and amount is made up. |
+| Paragraph | 442.5, 5279.6, 315.8, 35 | 510, 6959.5, 421, 46.7 | `body`, `on-night`, centred | Join 48,000+ people who've transformed their wellbeing / with Tranquil. Start free today no credit card required. | Press ATTACK, then load a phone copy saved before it. / Every name and amount is made up. |
 | Button 1 | 478, 5341, 115.5, 31 | 557.3, 7041.3, 154, 41.3 | `ghost` | Start Free | Start Here (`/counter`) |
 | Button 2 | 606, 5341, 115.5, 31 | 728, 7041.3, 154, 41.3 | `white`, 400 | Talk To AI | Attack Books (`/books`) |
 
@@ -529,7 +529,7 @@ Panel colours, for a CSS stand-in: `linear-gradient(180deg, #01307e 0, #012b73 2
 |---|---|---|---|---|---|
 | Mark | 91.5, 5590.5, 109.5, 99 | 42, 7374, 146, 132 | `ink` | Tree logo | DeadInk mark |
 | Wordmark | 237.5, 5611, 406.5, 71 | 236.7, 7401.3, 542, 94.7 | `wordmark`, 350, `ink`, text box x 224.7 | MINDEASE | DEADINK |
-| Column 1 | 676, 5586.2, 67.5, 154.5 | 821.3, 7368.3, 90, 206 | Head 12 px 600 `#0a0a0a`; links `small` `#363839`, 30.1 px pitch, first link y 7399 | PRODUCT: Features, AI Therapy, Mood Tracking, Meditation, Sleep, Journal | PRODUCT: Counter, Receipt, Books, Audit |
+| Column 1 | 676, 5586.2, 67.5, 154.5 | 821.3, 7368.3, 90, 206 | Head 12 px 600 `#0a0a0a`; links `small` `#363839`, 30.1 px pitch, first link y 7399 | PRODUCT: Features, AI Therapy, Mood Tracking, Meditation, Sleep, Journal | PRODUCT: Counter, My Copy (`/copy`), Receipt, Books, Audit |
 | Column 2 | 857.2, 5586.2, 86.2, 132 | 1063, 7368.3, 115, 176 | Same | COMPANY: About, Blog, Careers, Press, Contact | LEARN: How it works (`#how`), Test results (`#results`), Hard questions (`#questions`), Who it is meant for (`#places`) |
 | Column 3 | 1038, 5586.2, 72, 132 | 1304, 7368.3, 96, 176 | Same, plain text | SUPPORT: Help Center, Privacy Policy, Terms of Service, HIPAA, Security | NOTES: Simulated data, No customers, Works offline, No server, No AI |
 | Rule | 90, 5752.5, 1020, 1 | 40, 7590, 1360, 1.3 | `rule` | Line | Line |
@@ -537,6 +537,23 @@ Panel colours, for a CSS stand-in: `linear-gradient(180deg, #01307e 0, #012b73 2
 | Bottom right | 1018.5, 5772.8, 91.5, 12 | 1278, 7617.1, 122, 16 | 10.67 px, 7.3 px dot `#00e06f` | All systems operational | Works offline |
 
 A source-code link MAY be added to column 2 when its address exists. The address is UNKNOWN.
+
+### 4.12 Lines changed for the phone copy
+
+Decided on 30 December 2026. Geometry, line breaks and slot sizes stay as they are. Only lines that the phone copy makes wrong or incomplete change. Widths were measured in Segoe UI and fit their slots. The tables above already show the new text.
+
+| Slot | Old | New |
+|---|---|---|
+| 4.6 card 1, text | It shows your own payment. / Its QR code also holds six / small blocks. | It shows your own payment. / On paper it holds six blocks. / A phone keeps the locked book. |
+| 4.6 card 5, text | Everything wiped? With 30% of receipts, / simulated tests brought back about 99% / on average, 86% in the worst run. | Everything wiped? One saved phone copy / brings back every entry up to its time. / With paper alone, below 30% is risky. |
+| 4.7 input bar | Scan or load a receipt | Scan or load a receipt or copy |
+| 4.8 chart subtitle | Share of the register restored, by share of receipts collected | Share of the register restored, by share of paper receipts collected |
+| 4.8 chart subtitle, phone | % restored, by % of receipts | % restored, by % of paper receipts |
+| 4.8 meter title | Receipts Needed After A Full Wipe | Paper Receipts Needed After A Full Wipe |
+| 4.10 paragraph, line 1 | Press ATTACK, then collect ten receipts we tested beforehand. | Press ATTACK, then load a phone copy saved before it. |
+| 4.11 column 1 | Counter, Receipt, Books, Audit | Counter, My Copy (`/copy`), Receipt, Books, Audit. The column has room for six links |
+
+Unchanged on purpose: the hero, statement, tools and audit-band lines speak about what one paper receipt does, and stay true. "Works offline" and "No server" stay true, because email is optional. The answer about "ten thousand pockets" stays true.
 
 ## 5. PICTURE SLOTS
 
@@ -581,37 +598,48 @@ No slot may use the reference's own photographs. Each needs a licensed or genera
 | Inputs | 48 px high, white, 1 px `#767676`, 16 px text, label above in `small` `body` | Same. 16 px text stops iOS zooming in. |
 | Phone menu | Not used | Full-screen `royal` sheet, five links at 32/40 px, close button 44 x 44 |
 
-One line MUST appear at the bottom of every app route, `small`, `muted`: "Simulated records. In this demo the auditor kit is kept in this browser." When the auditor's lock (second stage) is built, change it to match the claims then allowed in `docs/SECURITY.md`.
+One line MUST appear at the bottom of every app route except `/copy`, `small`, `muted`: "Simulated records. In this demo the auditor kit is kept in this browser." When the auditor's lock (second stage) is built, change it to match the claims then allowed in `docs/SECURITY.md`.
 
 ## 7. APP SCREENS (derived)
 
 Flows are defined in `docs/PROCESS_FLOW.md`, verdict codes in `docs/TRD.md`. This section defines layout and on-screen text. Amounts use Indian grouping (`en-IN`): ₹5,000 and ₹1,00,000. Text in quotes is final. `{braces}` are live values from the engine. MUST NOT hard-code a result the engine did not produce.
 
-"Start again" (demo reset) MUST appear on `/books` and `/audit` as an underlined text button at the right end of the title row. Dialog: "Start again?" "This clears the books, the receipts and the auditor kit on this device." Buttons "Start again" (`danger`) and "Cancel" (`outline`, focused first).
+"Start again" (demo reset) MUST appear on `/books` and `/audit` as an underlined text button at the right end of the title row. Dialog: "Start again?" "This clears the books, the copies, the receipts and the auditor kit on this device." Buttons "Start again" (`danger`) and "Cancel" (`outline`, focused first).
 
-### 7.1 `/counter`: take a deposit, issue a receipt
+### 7.1 `/counter`: take a deposit, show the moving code
 
-Title: "Make A Deposit".
+Title: "Make A Deposit". Intro: "You are a member paying in. You leave with the whole book on your phone, locked, and can print a receipt if you want paper."
 
-- **Desktop:** two columns. Left, white panel 552 px, 40 px padding: fields "Member number" (numeric, required), "Amount in rupees" (numeric, required), "Label" (optional, 13 bytes, help text "Use a made-up name."), button `ink` "Issue receipt". Right, `royal` panel: the latest receipt, white, with its QR code.
-- **Below:** `outline` button "Add five customers", with the note "Made-up people who pay in after you."
-- **Phone:** form first, then the receipt, then the button.
+- **Desktop:** two columns. Left, white panel 552 px, 40 px padding, as high as its content: fields "Member number" (numeric, required), "Amount in rupees" (numeric, required), "Label" (optional, 13 bytes, help text "Use a made-up name."), button `ink` "Issue receipt". Right, `royal` panel, centred column, 24 px gaps.
+- **Right panel after a deposit, top to bottom:**
+  1. "Receipt {n} issued." (`card`, white)
+  2. White card, at most 520 px wide, 24 px padding: member, label, date and time (`small`, `muted`); amount at 40/48 px; the moving code (section 7.6).
+  3. "Film this with your phone. It carries all {count} entries, locked, and this one copy can bring them all back." (`body`)
+  4. "Point your normal camera at it to open the page that saves it, or open My Copy." (`small`, `on-royal`)
+  5. Buttons in a 2 x 2 grid: "Save file", "Share", "Save GIF" (`ghost`), "Print receipt" (`white`, opens `/receipt#…` in a new tab). While a GIF is made its button reads "Making GIF {p}%".
+  6. "File {size}, GIF about {size}. Sharing by email stores the locked copy with the mail provider." (`small`)
+- **The still code MUST NOT appear on this route.** It exists only behind "Print receipt".
+- **Demo aids**, `stone` strip under both columns, headed "For the demo", note "Made-up people who pay in after you. The book has {count} entries." Three `outline` buttons: "Add five customers", "Add 10,000 entries", "Add 100,000 entries". While running: "Adding {p}%", all three disabled. Note below: "The large sets show a book of real size. They get no paper receipts." A button that would pass 120,000 entries is disabled.
+- **Phone, 390 px:** form first, then the `royal` panel, then the strip. Panel padding 16 px and card padding 16 px, so the moving code is at most 294 px wide. Buttons one per row, full width.
 
 | State | What the screen shows |
 |---|---|
 | Empty | Right panel: mark, "Your receipt will appear here." |
 | Loading | Button label "Issuing", arrow box becomes a spinner, fields locked. Show only past 200 ms. |
-| Success | The receipt, "Receipt {n} issued.", buttons "View receipt" (`white`, new tab) and "New deposit" (`ghost`), and "Point a phone camera at the code to open it there." |
-| Not yet protected | While no later receipt exists: "Not protected yet. The next customer's receipt will carry this entry." After: "Carried by {k} later receipts." |
+| Success | As above |
+| Share not supported | "This browser cannot share files. The copy was saved instead: attach it to an email or a message." |
+| GIF saved | "For email, send the file instead. Some mail apps shrink or freeze GIFs." |
+| Error, GIF | "The GIF could not be made. Save the file instead." |
 | Error, amount | 1 px `danger` border and text under the field: "Enter an amount above ₹0 and up to ₹1,00,00,000." |
 | Error, member number | "Enter a member number." |
 | Error, engine | Panel with a 4 px `danger` left edge: "The receipt could not be made. Nothing was saved." Button "Try again" |
-| Disabled after ATTACK | Form replaced by "The office database is gone." Button "Rebuild it at the audit" to `/audit`. After a rebuild: "The books are back, but this office's keys were wiped." Button "Start again" |
-| Book full (1,500 entries) | "This book is full. Start a new one." |
+| Error, bulk entries | "The entries could not be added. Nothing was changed." |
+| Disabled after ATTACK | Form replaced by "The office database is gone." and "The copies are not. They are on people's phones." Button "Rebuild it at the audit" to `/audit`. After a rebuild: "The books are back, but this office's keys were wiped." Button "Start again" |
+| Book full (120,000 entries) | "This book is full. Start a new one." |
 
-### 7.2 `/receipt`: one receipt
+### 7.2 `/receipt`: one paper receipt, for printing
 
-A white paper slip, centred on `paper`. It is the only thing that matters on this route. It is drawn from the data after `#` in the link.
+Opened by "Print receipt" or by scanning a printed code. The only route with the still code. A white paper slip, centred on `paper`. It is the only thing that matters on this route. It is drawn from the data after `#` in the link.
 
 | Part | Screen | Print, 80 mm paper | Print, 58 mm paper |
 |---|---|---|---|
@@ -620,17 +648,17 @@ A white paper slip, centred on `paper`. It is the only thing that matters on thi
 
 Order, top to bottom: mark and wordmark, "Receipt {n}", member number, label, date and time, amount at 48 px, QR code, "Checked at the audit.", "Simulated record".
 
-**QR rules. These override every other style rule in this file.**
+**QR rules for the still code. These override every other style rule in this file. The moving code has its own rules in 7.6.**
 - `docs/TRD.md` fixes the code: version 16, level M, 81 x 81 modules, 89 x 89 with the quiet zone.
 - Dark modules `#000000` on `#ffffff`. No tint, gradient, opacity, blur, shadow, rounding, logo or overlay. No dark mode.
 - Quiet zone: 4 modules of `#ffffff` on all four sides. No text, border or tear line inside it.
 - Each module is a whole number of device pixels, and at least 3 CSS px: `module = floor(availableWidth x devicePixelRatio / 89)` device pixels. Centre the leftover space. The code itself has 0 side padding inside a 358 px slip.
 - At 320 px wide the code is 267 px (3 CSS px per module).
 - Draw as SVG with `shape-rendering: crispEdges`, or canvas with `image-rendering: pixelated`. Never scale a bitmap by a fraction.
-- Never animate the code. Page animations MUST NOT cover it.
+- Never animate the still code. Page animations MUST NOT cover it.
 - Scanning on real phones is **untested**. If tests S1 or S2 in `docs/TEST_PLAN.md` fail, enlarge the code first. The layout has room for a level L code (73 modules) or two stacked codes.
 
-Buttons under the slip: "Save image" (`ink`), "Print" (`outline`), "Show full screen" (`outline`). Full screen is a white page with only the code and a 44 px close button. It SHOULD request a screen wake lock where supported.
+Buttons under the slip: "Save image" (`ink`), "Show full screen" (`outline`), "Print" (`outline`), and the paper width, 80 mm or 58 mm. Full screen is a white page with only the code and a 44 px close button. It SHOULD request a screen wake lock where supported.
 
 "Save image" MUST produce a PNG of the slip at 3x, because `/audit` can load saved receipts.
 
@@ -659,7 +687,7 @@ Title: "The Books". Subtitle, `body`: "You are the crooked manager. Change or de
 - **Actions per row:** "Edit" and "Delete", `small`, underlined, 44 px tall click areas.
 - **Toolbar right:** `danger` button "ATTACK". Outside dialogs it is the only red button in the app.
 - **Phone:** each row becomes a white card: entry and amount on the first line, member, label and date on the second, two actions below. ATTACK sits in a bar fixed to the bottom, 16 px gutters.
-- More than 50 entries: 50 per page. Default sort: newest first.
+- More than 50 entries: 50 per page, "Page {p} of {pages}". Default sort: newest first. MUST stay usable with 100,000 entries.
 
 Edit happens in the row: the amount becomes an input with "Save" and "Cancel". Focus moves into it. Escape cancels.
 
@@ -670,49 +698,51 @@ Edit happens in the row: the amount becomes an input with "Save" and "Cancel". F
 | Edited row | Looks like any other row. No badge, colour or old amount: on the office's own screen everything looks normal. |
 | Deleted row | The row is gone. Later rows keep their entry numbers. |
 | Status after either | One neutral line under the table: "Saved." with a link "Check it at the audit" |
-| Confirm ATTACK | Dialog: "Wipe the office database?" "This erases all {n} simulated entries. Receipts and the auditor kit are kept elsewhere and are not touched." Buttons "Wipe everything" (`danger`) and "Cancel" (`outline`, focused first) |
-| Attacked | Panel in the section 4.10 night colours: "0 entries left." "Receipts and the auditor kit are kept elsewhere." Buttons "Rebuild from receipts" to `/audit` (`white`) and "Start again" (`ghost`) |
+| Confirm ATTACK | Dialog: "Wipe the office database?" "This erases all {n} simulated entries. Phone copies, paper receipts and the auditor kit are kept elsewhere and are not touched." Buttons "Wipe everything" (`danger`) and "Cancel" (`outline`, focused first) |
+| Attacked | Panel in the section 4.10 night colours: "0 entries left." "Phone copies, paper receipts and the auditor kit are kept elsewhere." Buttons "Bring it back" to `/audit` (`white`) and "Start again" (`ghost`) |
 | Error, storage | "This browser is not saving data. A reload will lose the demo." The app keeps working in memory. |
 
 ### 7.4 `/audit`: check the books
 
-Title: "Check The Books".
+Title: "Check The Books". Intro: "You are the outside auditor. Members bring you their phone copies and paper receipts."
 
-- **Desktop:** two columns, 552 px and the rest, 17 px gap, **min-height** 560 px (a fixed height overflowed by 35 px at 1024 px). Left: `#0f0d0e` scan panel, white text, a 320 px square viewfinder with a 1 px 50% white border, then `white` button "Load receipt images". Right: result panel, white, 40 px padding.
+The scan panel takes everything in one place: paper receipts, the moving code, still images, GIFs and copy files.
+
+- **Desktop:** two columns, 552 px and the rest, 17 px gap, **min-height** 560 px (a fixed height overflowed by 35 px at 1024 px). Left: `#0f0d0e` scan panel, white text, a 320 px square viewfinder with a 1 px 50% white border, then `white` button "Load images or files". Camera-off hint: "Point it at a phone's moving code or a paper receipt." While a moving code is read, the panel shows the bar and count of 7.5. Right: result panel, white, 40 px padding.
 - **Phone:** scan panel first with a full-width square viewfinder, then the result. When a result arrives, scroll it into view and move focus to its heading.
 - `GlassPanel` MAY frame the scan panel when image N is behind it. Text there MUST still pass section 8.
 - **Demo aids**, `outline` buttons in a `stone` strip under both columns, headed "For the demo":
-  - "Take one from the Pocket": "Stands in for a customer handing over a receipt." It gives the newest receipt not yet loaded.
-  - "Collect ten receipts": "This set was chosen in advance because it is known to work."
-  - "Try a forged receipt": opens two choices, "Bad signature" and "Signed, but false".
-- **Loaded receipts:** a wrapped row of 48 px tiles under the scan panel, one per receipt, each with its receipt number and a remove button. Counter: "{r} receipts loaded".
+  - "Take one phone copy": "Stands in for one customer's phone. It holds the whole book." It gives the newest Copy. First in the strip.
+  - "Take one paper receipt": "Finds a change. It cannot rebuild a wiped book alone." It gives the newest Receipt not yet loaded.
+  - "Collect ten receipts": "Paper only. This set was chosen in advance because it is known to work." Disabled above 60 entries, with "Ten paper receipts rebuild up to 60 entries. This book has more, so use a phone copy."
+  - "Signed, but false" and "Bad signature": "Try a forged receipt. Both should be refused."
+  - Four columns from 1440 px, two from 768 px, one on phones.
+- **Loaded items:** a wrapped row of 48 px tiles under the scan panel, each with a remove button: "{n}" for a Receipt, "Copy of {count}" for a Copy. Counter: "{k} items loaded". Text button "Clear all".
 
-Result panel, top to bottom: status line (`small`, `muted`), heading (48/52.8 px, 32/36 px on phones), one sentence, witness line, actions, three outlined tiles.
+Result panel, top to bottom: status line (`small`, `muted`), heading (48/52.8 px, 32/36 px on phones), one sentence, line saying what covers the entry, actions, three outlined tiles.
 
 | State or verdict | Heading | Sentence | Actions and tiles |
 |---|---|---|---|
-| Empty | "Scan one receipt to start." | "Any receipt issued after the entry in question will do." | None |
-| Camera asking | "Allow the camera to scan." | "Or load receipt images instead." | "Load receipt images" |
-| Camera denied | "The camera is blocked." | "Load receipt images, or allow the camera in your browser settings." | "Load receipt images", "Try the camera again" |
-| No camera | "No camera found." | "Load receipt images instead." | "Load receipt images" |
+| Empty | "Scan a copy or a receipt." | "One phone copy brings back everything saved in it. One paper receipt finds a change." | None |
+| Camera asking | "Allow the camera to scan." | "Or load images or files instead." | "Load images or files" |
+| Camera denied | "The camera is blocked." | "Load images or files, or allow the camera in your browser settings." | "Load images or files", "Try the camera again" |
+| No camera | "No camera found." | "Load images or files instead." | "Load images or files" |
 | Scanning | Keep the last result | Viewfinder text: "Hold the whole code inside the square." After 8 s: "Move closer, or add light." | None |
 | Loading | "Checking the books." | "{done} of {n} entries checked." | 4 px progress bar, `royal` on `bar` |
-| `BALANCED` | "The books balance. {n} entries checked." | "Entries after receipt {n} are not covered." | "Scan another". Tiles: receipts used, entries checked, changes found 0 |
+| `BALANCED` | "The books balance. {n} entries checked." | "Entries after number {n} are not covered." | Tiles: checked against ({evidence}), entries checked, changes found 0 |
 | `CHANGED`, edited | "Entry 31 was changed." then in `royal` "Original: ₹5,000." | "Member {m}. The books now say ₹500." | "Restore the entry" (`ink`), "Print differences" (`outline`). Tiles: Member, Books say, Receipt says |
 | `CHANGED`, missing | "Entry 31 was deleted." then in `royal` "Original: ₹5,000." | "Member {m}. It is missing from the books." | Same. After restoring: "Entry 31 is back in the books." |
-| `CHANGED`, several | "{k} entries were changed." | "Each one is listed with its original." | List: entry, member, books say, original. "Restore all", "Print differences" |
-| Rebuild running | "{x} of {n} entries rebuilt from {r} receipts." | "Add more receipts to go on." | Progress bar. The count changes only when a receipt is added or the engine reports progress. |
-| `REBUILT` | "{x} of {n} entries rebuilt from {r} receipts." | If x < n: "{n - x} entries are still missing. Add more receipts." | "Put the register back" (`ink`), then the list of restored entries |
-| `NEED_MORE_RECEIPTS` | "Something was changed." | "Add another receipt to find out what." | "Scan another", "Load receipt images" |
-| `CONTRADICTION` | "These receipts contradict each other. Refused." | "At least one is false. Nothing was restored." | 4 px `danger` left edge. "Remove a receipt", "Clear receipts" |
-| `BAD_SIGNATURE` | Keep the last result | On the receipt's tile and status line: "Refused. The office did not sign this receipt." | None |
-| `WRONG_BOOK` | Keep the last result | "This receipt belongs to a different office." | None |
-| `NOT_A_RECEIPT` | Keep the last result | "This code is not a DeadInk receipt." | None |
-| `DUPLICATE` | Keep the last result | "That receipt is already loaded." | None |
-| No code in the image | Keep the last result | "No receipt found in this picture." | "Load another image" |
+| `CHANGED`, several | "{k} entries were changed." | "Each one is listed with its original." | List, first 200 rows, then "And {m} more. All of them are restored together.": entry, member, books say, original. "Restore all", "Print differences" |
+| `REBUILT`, complete | "{n} of {n} entries rebuilt from {evidence}." | "Every entry up to number {n} is back." | Progress bar, "Put the register back" (`ink`), then the list of restored entries, first 200 rows |
+| `REBUILT`, partial | "{x} of {n} entries rebuilt from {evidence}." | "{n - x} entries are still missing. One paper receipt can work out about six missing entries. Add one phone copy, or more receipts." | "Put back these {x}" (`outline`). Dialog: "Put back only part of the register?" |
+| `NEED_MORE_RECEIPTS` | "Something was changed." | "Add a phone copy or another receipt to find out what." | None. "Found so far:" and a list, if there are findings |
+| `CONTRADICTION` | "These contradict each other. Refused." | "At least one is false. Nothing was restored." | 4 px `danger` left edge. "Remove one from the list, or clear them all." "Clear all" |
+| Any rejected item | Keep the last result | Status line, `danger`: the text for its reason in `docs/PROCESS_FLOW.md`, "Rejected items" | None |
+| Nothing readable in the file | Keep the last result | "Nothing was found in this file. Load another one." | None |
+| Part of a Copy | Keep the last result | "That was only part of a copy. Film the moving code, or load the whole GIF or file." | None |
 
-- The full `NEED_MORE_RECEIPTS` text reads "Something was changed. Add another receipt to find out what."
-- Witness line under every finding: "{w} receipts cover this entry." With one: "1 receipt covers this entry." MUST NOT say "proved".
+- `{evidence}`: "1 phone copy", "10 receipts", "1 phone copy and 3 receipts".
+- Line under every finding: "{receipts} and {copies} cover this entry." With one: "1 receipt covers this entry." or "1 phone copy covers this entry." MUST NOT say "proved".
 - "Entry 31", "₹5,000" and "₹500" are the demo's expected values. Show whatever the engine returns.
 - "Restore the entry", "Restore all" and "Put the register back" MUST ask for confirmation before writing to the books.
 - "Print differences" and the 58 mm and 80 mm print layouts belong to the second stage (`docs/MVP.md`). Hide the button until it works.
@@ -720,7 +750,54 @@ Result panel, top to bottom: status line (`small`, `muted`), heading (48/52.8 px
 - Longer headings wrap to two lines at 48 px. Do not shrink them.
 - Colour never carries the result alone. Each heading states it in words.
 - The result region uses `aria-live="polite"`. Contradiction and camera errors use `role="alert"`.
-- Below 30% of receipts after a full wipe, show: "Below 30% of receipts a full rebuild is risky." The demo's ten chosen receipts are the exception, and their own note explains why.
+
+### 7.5 `/copy`: the customer's phone
+
+Title: "My Copy". Intro: "Keep the whole locked book on your phone. You cannot read it, but an auditor can use it to bring everything back." This route shows no line about the auditor kit, because it stands for the customer's own phone.
+
+**Collecting.** Desktop: scan panel left (as on `/audit`), white panel right, 17 px gap. Phone: scan panel first, full width, then the white panel.
+
+| Part | Text |
+|---|---|
+| White panel heading, 48/52.8 px (32/36 on phones) | "Film the moving code." If opened from a frame: "Almost there." |
+| White panel text | "Start the camera and hold it on the counter's screen until the bar is full. You can start at any moment, and missed pictures do not matter." "Nothing is sent over the internet." |
+| Scan panel hint, camera off | "Point it at the moving code on the counter." |
+| Camera on, nothing yet | "Hold the whole code inside the square." After 8 s: "Move closer, or add light." |
+| Collecting | "Keep the moving code inside the square." 4 px bar, white on `rgb(255 255 255 / 0.25)`, then "{have} of {need} pieces" (`small`) |
+| Button | "Load images or files" (`white`): Copy files, GIFs, images |
+
+The camera MUST start only after "Start the camera" is pressed. The bar moves only when a new frame counts; repeats do not move it.
+
+**Saved.** Desktop: two equal columns. Phone: one.
+
+- White panel: heading "{count} entries saved. They are locked.", "Made {date and time}. Later entries are not in it.", "Save it as a file too. Phones sometimes clear what a browser keeps.", then "Save file", "Share", "Save GIF" (`outline`) with the size line of 7.1, then the underlined text button "Remove from this browser".
+- `royal` panel: "After an attack, this copy alone brings back all {count} entries." and "Show it to the auditor" (`white`). Pressed: heading "Let the auditor film this.", the moving code, "Hide the code" (`ghost`).
+
+| Error | Text, `danger`, under the white panel's text |
+|---|---|
+| Nothing readable in the file | "Nothing was found in this file. Try another one." |
+| Another QR code | "This code is not from DeadInk." |
+| One frame only, or a GIF cut short | "That was only part of a copy. Film the moving code, or load the whole GIF or file." |
+| Paper receipt | "This is a paper receipt. Film the moving code to keep the whole book." |
+| Camera blocked or missing | As on `/audit` |
+
+MUST NOT say that the copy is genuine: the phone cannot check it.
+
+### 7.6 The moving code (Animated code)
+
+Used on `/counter` and `/copy`. Behaviour: `docs/COPY_SPEC.md`, "ANIMATED CODE". Text takes the colour of the panel around it.
+
+| Part | Spec |
+|---|---|
+| Code | White square, as wide as its container, at most 480 px. Canvas drawn in whole device pixels, 4-module white border, `#000000` on `#ffffff`. No tint, rounding, logo, fade or change of size between frames |
+| Module size | At least 3 CSS px where possible. On a narrow screen the chunk size gets smaller, not the modules |
+| Row below | "Pause" or "Play" (text button, 44 px high), then speeds as radio buttons: "Slow", "Normal", "Fast" (5, 10, 15 frames per second) |
+| Reduced motion | Starts at "Very slow" (2 frames per second), shown as a fourth choice |
+| Count | "Picture {i}. A phone needs about {need}, in any order." While preparing: "Preparing the code." |
+| Warning | "Warning: this code flashes quickly. If flashing patterns affect you, pause it and save the file instead." Always visible, `small`, directly under the controls. MUST NOT be a tooltip or behind a click |
+| Name for screen readers | "Moving code with all {count} locked entries". The changing picture number MUST NOT be announced |
+
+Playback stops in a hidden tab. No other movement MAY happen near the code.
 
 ## 8. ACCESSIBILITY
 
@@ -820,10 +897,11 @@ The reference shows only the desktop. Everything below 1440 px is derived.
 | Audit panel messages | Appear one by one, once | 300 ms each, 500 ms apart |
 | Meter, bars, dots | Grow from zero, once | 700 ms ease-out |
 | Rebuild count | Follows real engine progress. MUST NOT be faked with a timer. | Live |
+| Moving code | 5, 10 or 15 frames per second, no transition between frames | Until paused or hidden |
 | ATTACK | Rows clear from top to bottom | 600 ms in total |
 | Dialogs | Fade | 150 ms |
 
-Under `prefers-reduced-motion: reduce`: no shader, no movement, no count-up, no scroll effects. State changes appear at once. Content MUST be visible if JavaScript animation never runs.
+Under `prefers-reduced-motion: reduce`: no shader, no movement, no count-up, no scroll effects. State changes appear at once. The moving code is the one exception, because it carries the data: it starts at 2 frames per second and can be paused. Content MUST be visible if JavaScript animation never runs.
 
 ## 11. DEPENDENCIES: WHAT THE TECHNICAL DESIGN MUST SUPPORT
 
@@ -831,12 +909,12 @@ Checked against `docs/TRD.md` on 29 December 2026. "Covered" means that file alr
 
 | # | Need | Status |
 |---|---|---|
-| 1 | A typed verdict for every state in 7.4, with entry number, original, current value and witness count | Covered |
+| 1 | A typed verdict for every state in 7.4, with entry number, original, current value and the numbers of Receipts and Copies that cover it | Covered |
 | 2 | Per-receipt rejection reasons, without losing the last result | Covered |
-| 3 | Progress events from `audit.worker.ts` | Covered |
+| 3 | Progress events from `engine.worker.ts` | Covered |
 | 4 | A code of 81 modules, at least 3 CSS px each | Covered |
 | 5 | Image input that accepts the PNG saved from `/receipt` | Covered by image upload. Test S5 checks screenshots; add the saved PNG. |
-| 6 | Number of later receipts per entry, for "Carried by {k} later receipts" | Derive: newest receipt number minus entry number |
+| 6 | Bytes of a Copy straight after a deposit, its count, and the expected GIF size | `docs/COPY_SPEC.md`: `makeCopy`, `readCopyInfo`, `estimateGifBytes` |
 | 7 | "Works offline" and "No server" are printed on the page | Installing for offline use is first in the cut order in `docs/MVP.md`. If the built app does not work with the network off after first load, remove "Works offline" from the badge and the footer. |
 | 8 | Self-hosted fonts and pictures | Covered: `public/fonts/` and `public/images/` in `docs/TRD.md` |
 | 9 | CloudShader may be mounted and unmounted, and its canvas reached to release the context | Covered: `HeroSky` in `docs/TRD.md` |
@@ -896,11 +974,14 @@ Method: load the local fonts, set the viewport to 1600 px wide at device scale 1
 - [ ] The audit panel says "Entry 17 was changed. Original amount: ₹5,000."
 
 **App screens**
-- [ ] Every state in 7.1 to 7.4 can be reached and matches its text.
-- [ ] An on-screen receipt scans on two real phones (S1, S2). Second stage: a printed one too (S3, S4).
+- [ ] Every state in 7.1 to 7.6 can be reached and matches its text.
+- [ ] The moving code is collected by two real phones (S6) and played back to the auditor (S9). The print page and a printed receipt scan too (S1 to S4).
+- [ ] No still code appears before "Print receipt" is pressed.
+- [ ] The flashing warning and "Pause" are visible beside every moving code at 1440 and 390 px.
+- [ ] The section 4.12 lines are in place and break as listed.
 - [ ] After an edit, `/books` shows no sign of it.
-- [ ] Every finding shows how many receipts cover it.
-- [ ] The QR code is pure black on pure white with 4 clear modules on each side.
+- [ ] Every finding shows how many receipts and phone copies cover it.
+- [ ] Both kinds of QR code are pure black on pure white with 4 clear modules on each side.
 - [ ] With the camera denied, an audit still completes from saved images.
 - [ ] ATTACK asks for confirmation, wipes all entries, and leads to the rebuild.
 - [ ] Contradicting receipts are refused and the books stay unchanged.
@@ -913,11 +994,10 @@ Method: load the local fonts, set the viewport to 1600 px wide at device scale 1
 
 ## CURRENT STATE
 
-Specification only. No app code exists. The CSS sky, the shader settings, the mark, both fonts, and the "entry changed" audit layout at 1440 and 390 px were test-rendered. The other app layouts were not.
+The landing page and the paper-only app screens are built. Sections 7.1, 7.4, 7.5 and 7.6 and the lines in 4.12 are built. They were looked at in Chromium at 1440 and 390 px, but not compared line by line with this file. If a text differs, `docs/PROCESS_FLOW.md` decides.
 
 ## NEXT ACTIONS
 
 1. Get the user's decision on `.sky-aa` as the default (section 8).
-2. Run scan tests S1 and S2 on real phones before building the rest of the UI.
-3. Source or generate pictures A to R and record their licences.
-4. Build tokens, fonts and shared components, then `/`, then the app routes.
+2. Check 7.1 and 7.4 to 7.6 at 1440 and 390 px once built.
+3. Run scan tests S1 to S11 on real phones.
