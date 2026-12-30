@@ -13,9 +13,9 @@ Tells a build agent what to do, in what order, and when each step is finished.
 | 5 | Not deployed. Needs a host and the user's approval |
 | 6 | README, slides (`submission/deadink-slides.pptx`), screenshots and a silent captioned demo video (`submission/deadink-demo.webm`) made. Open: team names, voice-over if wanted, repository link, submitting |
 | 7 | Built: auditor's lock, printing, `TWO_VERSIONS`, offline install. Open: trial with 20 people |
-| 8 | Built and tested in Chromium: phone copy and moving code (`docs/COPY_SPEC.md`), decided by the user on 30 December. Open: real phones (S6 to S11), the demo video, patent check before any pilot |
+| 8 | Built and tested in Chromium: phone copy and moving code (`docs/COPY_SPEC.md`), decided by the user on 30 December. Open: real phones (S6 to S11), patent check before any pilot |
 
-All tests were run again after step 8 (`docs/TEST_PLAN.md`). Slides and screenshots were made again for the new flow. The video still shows the old flow and MUST be recorded again with `scripts/record-demo.ts`.
+All tests were run again after step 8 (`docs/TEST_PLAN.md`). Slides, screenshots and the video (`scripts/record-demo.ts`) were made again for the new flow. In the video a button stands in for the customer's phone, and a caption says so.
 
 ## READ BEFORE STARTING
 

@@ -73,10 +73,8 @@ const toResult = async () => { await page.getByRole("region", { name: "Result" }
 await page.goto(BASE);
 await page.evaluate(() => document.fonts.ready);
 await wait(1);
-await card("DeadInk", ["Every receipt secretly carries a piece of everyone else's record.", "Delete one person's deposit, and a stranger's receipt brings it back."], 6);
+await card("DeadInk", ["Every customer's phone takes home the office's whole book, locked.", "Wipe the office, and one phone brings back every entry up to that moment."], 6);
 await card("One office keeps the record", ["On 24 December 2026, according to BESCOM's police complaint, ransomware encrypted the database behind its rooftop-solar applications.", "In Nagpur, the president of a credit society is accused of giving receipts and leaving the money out of the books."], 10);
-await say("A receipt in someone's pocket is out of reach of both.");
-await wait(4);
 
 await say("1. Deposit ₹5,000 at the counter. Every name and amount is made up.");
 await go("Counter");
@@ -84,59 +82,63 @@ await press(page.getByLabel("Amount in rupees"));
 await page.keyboard.type("5000", { delay: 120 });
 await press(button("Issue receipt"));
 await page.getByText("Receipt 31 issued.").waitFor();
-await wait(2);
-await say("The QR code holds this payment, and six blocks blended from every earlier entry.");
+await wait(1);
+await say("The customer films this moving code. It carries all 31 entries, locked.");
+await page.mouse.wheel(0, 200);
+await wait(6);
+await say("No server in between. It can also be saved as a file, or printed as a paper receipt.");
 await page.mouse.wheel(0, 260);
 await wait(4.5);
-await say("Five more made-up customers pay in after it.");
-await press(button("Add five customers"));
-await page.getByText("Carried by 5 later receipts.").waitFor();
+
+await page.evaluate(() => scrollTo({ top: 0 }));
+await say("2. Ransomware. The whole office database is wiped.");
+await go("Books");
+await wait(1);
+await press(button("ATTACK"));
+await wait(1.2);
+await press(button("Wipe everything"));
+await page.getByText("0 entries left.").waitFor();
 await wait(2.5);
 
-await page.evaluate(() => scrollTo({ top: 0, behavior: "smooth" }));
-await say("2. Now be the crooked manager. Change ₹5,000 to ₹500.");
-await wait(0.8);
+await say("3. One customer brings their phone. In this recording, a button stands in for it.");
+await go("Audit");
+await press(button("Take one phone copy"));
+await page.getByText("31 of 31 entries rebuilt from 1 phone copy.").waitFor();
+await toResult();
+await wait(2.5);
+await say("One copy. Every entry is back.");
+await wait(4);
+await press(button("Put the register back"));
+await press(button("Put it back"));
+await page.getByText("The books balance.").waitFor();
+await wait(2);
+await press(button("Clear all"));
+
+await page.evaluate(() => scrollTo({ top: 0 }));
+await say("4. Now be the crooked manager. Secretly change ₹5,000 to ₹500.");
 await go("Books");
 await press(button("Edit entry 31"));
 await page.keyboard.type("500", { delay: 140 });
 await page.keyboard.press("Enter");
 await wait(1);
 await say("On the office's own screen, everything looks normal.");
-await wait(3);
-
+await wait(2.5);
 await page.evaluate(() => scrollTo({ top: 0 }));
-await say("3. The auditor takes one stranger's receipt.");
+await say("Not everyone has a smartphone. A paper receipt shows the change too.");
 await go("Audit");
-await press(button("Take one from the Pocket"));
+await press(button("Take one paper receipt"));
 await page.getByText("Entry 31 was changed.").waitFor();
 await toResult();
-await say("It names the entry, the member and the original amount.");
-await wait(5);
-
-await page.evaluate(() => scrollTo({ top: 0 }));
-await say("4. Now wipe the whole office database.");
-await go("Books");
-await press(button("ATTACK"));
-await wait(1.2);
-await press(button("Wipe everything"));
-await page.getByText("0 entries left.").waitFor();
-await wait(2.5);
-await say("Collect ten receipts. This set was chosen and tested beforehand.");
-await go("Audit");
-await press(button("Collect ten receipts"));
-await toResult();
-await page.getByText("36 of 36 entries rebuilt from 10 receipts.").waitFor();
-await say("All 36 entries are back, including the original ₹5,000.");
 await wait(5);
 
 await say("5. A forged receipt that carries a real signature.");
 await press(button("Signed, but false"));
-await page.getByText("These receipts contradict each other. Refused.").waitFor();
+await page.getByText("These contradict each other. Refused.").waitFor();
 await toResult();
 await wait(4);
 
-await card("Simulated results", ["1 entry edited: 600 of 600 found and restored from one receipt.", "Everything wiped: with 30% of receipts, 99% came back on average, 86% in the worst of 3,000 runs.", "Made-up books of 400 entries. No customer has used DeadInk yet."], 9);
-await card("What it cannot do", ["It misses handwritten receipts and the newest entry until someone else pays in.", "When only one receipt covers an entry, it shows the dispute, not who is honest."], 8);
+await card("Simulated results", ["Everything wiped: one phone copy brought back every entry in 156 of 156 runs. The largest book had 100,000 entries.", "1 entry edited: one paper receipt found and restored it in 600 of 600 runs.", "Made-up books. No customer has used DeadInk, and filming has not been tested on real phones yet."], 10);
+await card("What it cannot do", ["A copy knows nothing about later entries. A handwritten receipt is invisible to it.", "Everything depends on keeping the auditor's key safe."], 8);
 await card("DeadInk", ["A missing deposit has to be proved, not predicted.", "Runs in the browser. No server, no AI."], 5);
 
 const video = page.video()!;
