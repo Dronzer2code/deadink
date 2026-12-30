@@ -10,7 +10,7 @@ Tells a build agent what to do, in what order, and when each step is finished.
 |---|---|
 | 0 | Open: 0.1, 0.2, 0.3 and 0.5 need the user. 0.4 is replaced by the finished `/receipt` page |
 | 1 to 4 | Built and tested |
-| 5 | Not deployed. Needs a host and the user's approval |
+| 5 | Deployed to https://deadink.vercel.app on 30 December. The wipe and restore flow passed there in Chromium. Open: scan and film tests on real phones |
 | 6 | README, slides (`submission/deadink-slides.pptx`), screenshots and a silent captioned demo video (`submission/deadink-demo.webm`) made. Open: team names, voice-over if wanted, repository link, submitting |
 | 7 | Built: auditor's lock, printing, `TWO_VERSIONS`, offline install. Open: trial with 20 people |
 | 8 | Built and tested in Chromium: phone copy and moving code (`docs/COPY_SPEC.md`), decided by the user on 30 December. Open: real phones (S6 to S11), patent check before any pilot |

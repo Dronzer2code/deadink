@@ -69,7 +69,7 @@ Constraints:
 - MUST NOT use jsQR. MEASURED: it reads a clean version 16 code but read 0 of 125 degraded version 13 codes, where zxing-wasm read 121 of 125.
 - MUST load the QR decoder and the worker during the first visit, so the demo keeps working if the network drops.
 - `.gitignore` MUST contain `docs/design-reference/` and the root `*.webp` before the first commit. They show another designer's work and MUST NOT be published.
-- Host: UNRESOLVED (user's choice). Any static host works if it serves HTTPS and rewrites unknown paths to `index.html`.
+- Host: Vercel, https://deadink.vercel.app (30 December 2026). Only `dist/` is uploaded. Any other static host works if it serves HTTPS and rewrites unknown paths to `index.html`.
 
 ## ARCHITECTURE
 
@@ -358,7 +358,6 @@ The user supplied Aceternity's `CloudShader`. Create `src/components/ui/cloud-sh
 
 ## UNRESOLVED
 
-- Hosting provider and domain name.
 - Real-phone results for the still code and the Animated code.
 - Phone performance for collecting and auditing large Copies.
 - Source photographs for the landing page (see `docs/DESIGN.md`).

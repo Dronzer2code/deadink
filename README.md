@@ -11,6 +11,8 @@ Every person, amount and test result in it is made up or simulated. It has no cu
 
 ## Try it
 
+Live demo: https://deadink.vercel.app
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173
@@ -81,6 +83,8 @@ npm run sweep            # measures the recovery chart again: about 6 minutes
 The browser tests have passed in Chromium. They have not been run in Safari's engine yet, and neither still nor moving codes have been tried on real phones.
 
 ## Deploy
+
+The live demo runs on Vercel, at https://deadink.vercel.app. Only the built site is uploaded, not this repository.
 
 `npm run build` writes a static site to `dist/`. Any static host with HTTPS works, as long as unknown paths are sent to `index.html`. Settings for Netlify, Cloudflare Pages (`public/_headers`, `public/_redirects`) and Vercel (`vercel.json`) are included.
 
